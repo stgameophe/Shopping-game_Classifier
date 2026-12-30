@@ -442,22 +442,39 @@
       } catch (e) {}
     }
 
-    function playOctopusDood(delaySec = 0) {
-      // Authentic Hong Kong Octopus "Dood!" sound effect
+    function playOctopusDood(delaySec = 0, onEnded = null) {
+      // Authentic Hong Kong Octopus "Dood!" sound effect; invokes onEnded only after playback finishes
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (typeof onEnded === 'function') onEnded();
+      };
+
       try {
         const ctx = getAudioCtx();
         if (ctx && octopusAudioBuffer) {
           const src = ctx.createBufferSource();
           src.buffer = octopusAudioBuffer;
           src.connect(ctx.destination);
+          src.onended = finish;
           src.start(ctx.currentTime + delaySec);
+          // Safety fallback in case onended is skipped by a browser
+          setTimeout(finish, Math.ceil((delaySec + octopusAudioBuffer.duration + 0.25) * 1000));
           return;
         }
         // Fallback: HTML5 Audio element
         const playHtmlAudio = () => {
           const audio = new Audio(OCTOPUS_DOOD_DATA_URI);
           audio.volume = 1.0;
-          audio.play().catch(() => playOctopusFallbackTone());
+          audio.addEventListener('ended', finish, { once: true });
+          audio.addEventListener('error', () => playOctopusFallbackTone(finish), { once: true });
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => playOctopusFallbackTone(finish));
+          }
+          // Safety fallback timeout
+          setTimeout(finish, 5000);
         };
         if (delaySec > 0) {
           setTimeout(playHtmlAudio, delaySec * 1000);
@@ -465,14 +482,17 @@
           playHtmlAudio();
         }
       } catch (e) {
-        playOctopusFallbackTone();
+        playOctopusFallbackTone(finish);
       }
     }
 
-    function playOctopusFallbackTone() {
+    function playOctopusFallbackTone(onEnded = null) {
       try {
         const ctx = getAudioCtx();
-        if (!ctx) return;
+        if (!ctx) {
+          if (typeof onEnded === 'function') setTimeout(onEnded, 350);
+          return;
+        }
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -483,9 +503,14 @@
         gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
         osc.connect(gain);
         gain.connect(ctx.destination);
+        if (typeof onEnded === 'function') {
+          osc.onended = onEnded;
+        }
         osc.start(ctx.currentTime);
         osc.stop(ctx.currentTime + 0.28);
-      } catch (e) {}
+      } catch (e) {
+        if (typeof onEnded === 'function') setTimeout(onEnded, 350);
+      }
     }
 
     function playCoinClink() {
@@ -1843,10 +1868,11 @@
       preloadOctopusAudio();
       state.isCardTapping = true;
       render();
-      playOctopusDood(0.36);
-      setTimeout(() => {
-        completePayment();
-      }, 1050);
+      playOctopusDood(0.36, () => {
+        if (state.screen === 'payment' && state.isCardTapping) {
+          completePayment();
+        }
+      });
     }
 
     function tapCoin(idx) {
