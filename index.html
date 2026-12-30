@@ -671,34 +671,6 @@
       melody.forEach(([f, d]) => playTone(f, 0.35, 'triangle', 0.16, d));
     }
 
-    // Cantonese speech helper
-    let hkVoice = null;
-    function loadVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      hkVoice = voices.find(v => v.lang === 'zh-HK' || v.lang === 'zh_HK') ||
-                voices.find(v => v.lang && v.lang.toLowerCase().includes('hk')) ||
-                voices.find(v => v.lang && v.lang.toLowerCase().includes('yue')) ||
-                null;
-    }
-    if ('speechSynthesis' in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    function speakHK(text) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'zh-HK';
-        if (hkVoice) utter.voice = hkVoice;
-        utter.rate = 0.88; // Gentle pace for 4-6 year olds
-        utter.pitch = 1.05;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
-
     // Proper Cantonese numeral mapping (兩 instead of 二!)
     const CANTONESE_NUMS = ['', '一', '兩', '三', '四', '五'];
     function formatPhrase(qty, mw, name) {
@@ -2019,11 +1991,6 @@
         arr.push(index);
         const countNum = arr.length;
         playChime(countNum);
-        if (state.showMeasureWord) {
-          speakHK(`${CANTONESE_NUMS[countNum] || countNum}${mw}`);
-        } else {
-          speakHK(`${CANTONESE_NUMS[countNum] || countNum}`);
-        }
       }
       render();
     }
@@ -2303,13 +2270,6 @@
 
       return `
         <div class="ira-card p-3 sm:p-4 flex flex-col items-center relative ${qty > 0 ? 'border-[#FF9F43] ring-2 ring-[#FFE0B2]' : ''}">
-          <!-- Speaker button -->
-          <button onclick="speakHK('${state.showMeasureWord ? phrase : item.name}')"
-            class="absolute top-2.5 right-2.5 z-10 w-10 h-10 rounded-full bg-[#FFFBF5] border border-[#EFE5DC] text-lg flex items-center justify-center hover:bg-[#FFF3E6] active:scale-90 transition"
-            aria-label="朗讀${item.name}">
-            🔊
-          </button>
-
           <!-- Illustration (Pure White Isolated with generous padding) -->
           <div class="ira-stage w-32 h-32 sm:w-40 sm:h-40 bg-white p-2.5 sm:p-3 mb-1">
             ${renderIllustration(svgKey, item.name)}
@@ -2425,9 +2385,7 @@
                               共 ${qty} 個
                             </span>
                           `}
-                          <button onclick="speakHK('${phrase}')" class="w-10 h-10 rounded-full bg-[#FFFBF5] border border-[#EFE5DC] text-lg flex items-center justify-center active:scale-90" aria-label="朗讀${phrase}">
-                            🔊
-                          </button>
+
                         </div>
 
                         <div class="flex items-center gap-2">
@@ -2598,11 +2556,10 @@
                 ${state.lastPurchased.map(p => {
                   const phrase = formatPhrase(p.qty, p.mw, p.name);
                   return `
-                    <button onclick="speakHK('${phrase}')" class="flex items-center gap-2.5 bg-white border border-[#EFE5DC] rounded-xl p-2.5 hover:border-[#FF9F43] active:scale-95 transition text-left">
+                    <div class="flex items-center gap-2.5 bg-white border border-[#EFE5DC] rounded-xl p-2.5 text-left">
                       <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-white rounded-lg">${renderIllustration(p.svgKey, p.name)}</div>
                       <span class="text-base font-black text-[#5D4037] flex-1">${phrase}</span>
-                      <span class="text-sm">🔊</span>
-                    </button>
+                    </div>
                   `;
                 }).join('')}
               </div>
