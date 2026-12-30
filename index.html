@@ -1,18 +1,32 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小小量詞購物樂" />
+  <title>小小量詞購物樂</title>
+
+  <!-- Rounded Child-Friendly Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
     :root {
-      --bg-cream: #FBF7F0;
-      --card-white: #FFFEFA;
-      --ink-brown: #5A4031;
-      --ink-deep: #4E372A;
-      --ink-soft: #856857;
-      --border-warm: #E8DDD0;
-      --accent-coral: #D96B52;
-      --accent-coral-dark: #B5503A;
-      --accent-peach: #E8967B;
-      --accent-sage: #88B084;
-      --accent-sage-dark: #6B9167;
-      --accent-gold: #E5BA63;
+      --bg-cream: #FFFBF5;
+      --card-white: #FFFFFF;
+      --ink-brown: #5D4037;
+      --ink-soft: #8D6E63;
+      --border-warm: #EFE5DC;
+      --accent-orange: #FF9F43;
+      --accent-orange-dark: #E67E22;
+      --accent-green: #4CD137;
+      --accent-green-dark: #44BD32;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
@@ -30,23 +44,38 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-cream);
-      /* Lightweight pure-CSS watercolor paper grain texture (iPadOS/iOS friendly) */
-      background-image:
-        radial-gradient(rgba(90, 64, 49, 0.035) 1px, transparent 0),
-        radial-gradient(rgba(160, 128, 98, 0.025) 1px, transparent 0);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
       color: var(--ink-brown);
       font-family: 'Zen Maru Gothic', 'Nunito', 'Hiragino Maru Gothic ProN', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
       overscroll-behavior: none;
       -webkit-font-smoothing: antialiased;
     }
-<!-- ... existing code ... -->
+
+    button {
+      touch-action: manipulation;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    /* Full height container respecting iOS Safari address bar */
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
     .sticky-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(251, 247, 240, 0.94);
+      background: rgba(255, 251, 245, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding-top: max(10px, var(--safe-top));
@@ -57,81 +86,87 @@
       position: sticky;
       bottom: 0;
       z-index: 30;
-      background: rgba(255, 254, 250, 0.96);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding-bottom: max(12px, var(--safe-bottom));
       border-top: 2px solid var(--border-warm);
-      box-shadow: 0 -6px 20px rgba(90, 64, 49, 0.06);
+      box-shadow: 0 -6px 20px rgba(93, 64, 55, 0.06);
     }
 
-    /* Soft picture-book card styling */
+    /* Soft Irasutoya card styling */
     .ira-card {
       background: var(--card-white);
-      border: 2px solid #EAE0D4;
+      border: 2px solid #F0E6DC;
       border-radius: 24px;
-      box-shadow: 0 5px 16px rgba(90, 64, 49, 0.055);
+      box-shadow: 0 6px 16px rgba(93, 64, 55, 0.06);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
-    /* Subtle warm paper illustration frame */
-    .paper-frame {
-      background-color: #FFFFFF;
-      background-image: radial-gradient(rgba(133, 104, 87, 0.04) 0.9px, transparent 0);
-      background-size: 14px 14px;
-      border: 1.5px solid #F2EAE0;
-    }
-
-    /* Tactile chunky buttons in warm Morandi coral & sage */
+    /* Tactile chunky buttons for kids */
     .btn-primary {
-      background: linear-gradient(180deg, #E5836B 0%, #D96B52 100%);
-      color: #FFFDF9;
-      border: 2px solid #B5503A;
-      box-shadow: 0 4px 0 #A34530, 0 6px 14px rgba(181, 80, 58, 0.22);
+      background: linear-gradient(180deg, #FFB35C 0%, #FF9636 100%);
+      color: #FFFFFF;
+      border: 2px solid #E67A19;
+      box-shadow: 0 4px 0 #D96B0C, 0 6px 14px rgba(230, 122, 25, 0.25);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
     .btn-primary:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #A34530;
+      box-shadow: 0 1px 0 #D96B0C;
     }
 
     .btn-success {
-      background: linear-gradient(180deg, #9EC29A 0%, #83AB7F 100%);
-      color: #FFFDF9;
-      border: 2px solid #658C61;
-      box-shadow: 0 4px 0 #557851, 0 6px 14px rgba(101, 140, 97, 0.22);
+      background: linear-gradient(180deg, #6CE067 0%, #48C743 100%);
+      color: #FFFFFF;
+      border: 2px solid #34A830;
+      box-shadow: 0 4px 0 #2B8F27, 0 6px 14px rgba(52, 168, 48, 0.25);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
     .btn-success:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #557851;
+      box-shadow: 0 1px 0 #2B8F27;
     }
 
     .btn-keypad {
-      background: #FFFEFA;
+      background: #FFFFFF;
       color: var(--ink-brown);
-      border: 2px solid #E3D6C8;
-      box-shadow: 0 4px 0 #D4C3B2;
+      border: 2px solid #E6D8CC;
+      box-shadow: 0 4px 0 #D9C7B8;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
     }
     .btn-keypad:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #D4C3B2;
-      background: #F7EFE6;
+      box-shadow: 0 1px 0 #D9C7B8;
+      background: #FFF3E6;
     }
-<!-- ... existing code ... -->
+
+    .btn-circle {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-circle:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    /* Counting item animation */
     .count-tile {
       position: relative;
       background: #FFFFFF;
-      border: 2.5px solid #EAE0D4;
+      border: 2.5px solid #EFE5DC;
       border-radius: 20px;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
     .count-tile.counted {
-      background: #FDF6E4;
-      border-color: #E0B253;
-      box-shadow: 0 0 0 4px rgba(224, 178, 83, 0.22);
+      background: #FFF9E6;
+      border-color: #FFB300;
+      box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.22);
       transform: scale(1.04);
     }
     .count-badge {
@@ -141,7 +176,7 @@
       width: 32px;
       height: 32px;
       border-radius: 9999px;
-      background: #D96B52;
+      background: #FF9800;
       color: #FFFFFF;
       font-weight: 900;
       font-size: 17px;
@@ -149,47 +184,111 @@
       align-items: center;
       justify-content: center;
       border: 2.5px solid #FFFFFF;
-      box-shadow: 0 3px 8px rgba(217, 107, 82, 0.35);
+      box-shadow: 0 3px 8px rgba(255, 152, 0, 0.4);
       animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-<!-- ... existing code ... -->
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
     .reader-pulse::after {
       content: '';
       position: absolute;
       inset: -8px;
       border-radius: 28px;
-      border: 4px solid #9BC0D4;
+      border: 4px solid #4FC3F7;
       animation: pulseRing 1.8s infinite;
       pointer-events: none;
     }
-<!-- ... existing code ... -->
+
+    @keyframes tapCardMove {
+      0% { transform: translate(0, 0) rotate(-4deg) scale(1); }
+      45% { transform: translate(0, -110px) rotate(0deg) scale(1.06); }
+      70% { transform: translate(0, -110px) rotate(0deg) scale(1.02); }
+      100% { transform: translate(0, -90px) rotate(0deg) scale(1); }
+    }
+    .card-tapping {
+      animation: tapCardMove 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes coinDrop {
+      0% { transform: scale(1) translateY(0); opacity: 1; }
+      50% { transform: scale(1.18) translateY(-18px); opacity: 1; }
+      100% { transform: scale(0.4) translateY(36px); opacity: 0; }
+    }
+    .coin-dropping {
+      animation: coinDrop 0.38s ease-in forwards;
+      pointer-events: none;
+    }
+
+    /* Toggle Switch */
     .toggle-track {
       width: 56px;
       height: 32px;
       border-radius: 9999px;
-      background: #DDD1C4;
+      background: #DFD3C8;
       position: relative;
       transition: background 0.2s ease;
       flex-shrink: 0;
     }
     .toggle-track.on {
-      background: #88B084;
+      background: #48C743;
     }
-<!-- ... existing code ... -->
-    /* Measure word soft Morandi pastel pills */
-    .mw-件 { background: #E6F0F5; color: #3B667D; border: 1.5px solid #C6DCE8; }
-    .mw-條 { background: #E9F2E7; color: #446B40; border: 1.5px solid #C8DEC4; }
-    .mw-隻 { background: #FAECE5; color: #A14E38; border: 1.5px solid #F0CFC0; }
-    .mw-對 { background: #F0EBF5; color: #674E7D; border: 1.5px solid #D9CCE6; }
-    .mw-把 { background: #F7E9EB; color: #914B55; border: 1.5px solid #E8C8CD; }
-    .mw-支 { background: #FBF3DC; color: #8A6623; border: 1.5px solid #EFE0B4; }
-    .mw-嚿 { background: #E6F2F0; color: #3A6E69; border: 1.5px solid #C3DFDC; }
+    .toggle-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .toggle-track.on .toggle-thumb {
+      transform: translateX(24px);
+    }
+
+    /* Measure word pastel pills */
+    .mw-件 { background: #E0F2FE; color: #0369A1; border: 1.5px solid #BAE6FD; }
+    .mw-條 { background: #DCFCE7; color: #15803D; border: 1.5px solid #BBF7D0; }
+    .mw-隻 { background: #FFEDD5; color: #C2410C; border: 1.5px solid #FED7AA; }
+    .mw-對 { background: #F3E8FF; color: #7E22CE; border: 1.5px solid #E9D5FF; }
+    .mw-把 { background: #FCE7F3; color: #BE185D; border: 1.5px solid #FBCFE8; }
+    .mw-支 { background: #FEF9C3; color: #A16207; border: 1.5px solid #FEF08A; }
+    .mw-嚿 { background: #CCFBF1; color: #0F766E; border: 1.5px solid #99F6E4; }
 
     /* Modal backdrop */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(78, 55, 42, 0.42);
+      background: rgba(93, 64, 55, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 60;
@@ -198,429 +297,357 @@
       justify-content: center;
       padding: 20px;
     }
-<!-- ... existing code ... -->
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 55;
+    }
+  </style>
+</head>
 <body>
-  <!-- Shared Lightweight Watercolor Gradients (Zero lag on iPadOS/iOS Safari) -->
-  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
-    <defs>
-      <linearGradient id="g-pink" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F7C7C0"/><stop offset="55%" stop-color="#F0A79E"/><stop offset="100%" stop-color="#DE8C82"/>
-      </linearGradient>
-      <linearGradient id="g-coral" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#EA8B74"/><stop offset="55%" stop-color="#D96B52"/><stop offset="100%" stop-color="#B8523B"/>
-      </linearGradient>
-      <linearGradient id="g-red" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ECA39B"/><stop offset="55%" stop-color="#D97C72"/><stop offset="100%" stop-color="#BA5E54"/>
-      </linearGradient>
-      <linearGradient id="g-cream" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#FBF7EE"/><stop offset="100%" stop-color="#EBE2D1"/>
-      </linearGradient>
-      <linearGradient id="g-bowl-in" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#D4CBB9"/><stop offset="45%" stop-color="#EAE4D7"/><stop offset="100%" stop-color="#FAF8F2"/>
-      </linearGradient>
-      <linearGradient id="g-gray" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#D9D4CE"/><stop offset="55%" stop-color="#B8B2AA"/><stop offset="100%" stop-color="#918A82"/>
-      </linearGradient>
-      <linearGradient id="g-gray-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#6B635C"/><stop offset="60%" stop-color="#4D4640"/><stop offset="100%" stop-color="#36302C"/>
-      </linearGradient>
-      <linearGradient id="g-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F6F4F0"/><stop offset="50%" stop-color="#DDD8D2"/><stop offset="100%" stop-color="#B8B1A9"/>
-      </linearGradient>
-      <linearGradient id="g-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#C5DEE9"/><stop offset="55%" stop-color="#9BC0D4"/><stop offset="100%" stop-color="#78A1B8"/>
-      </linearGradient>
-      <linearGradient id="g-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#A6B3CE"/><stop offset="55%" stop-color="#8292B3"/><stop offset="100%" stop-color="#627294"/>
-      </linearGradient>
-      <linearGradient id="g-sage" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#C5DBC2"/><stop offset="55%" stop-color="#9EBD9B"/><stop offset="100%" stop-color="#7C9E79"/>
-      </linearGradient>
-      <linearGradient id="g-olive" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#D3E2B3"/><stop offset="55%" stop-color="#B0C489"/><stop offset="100%" stop-color="#8FA368"/>
-      </linearGradient>
-      <linearGradient id="g-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FAF0C8"/><stop offset="55%" stop-color="#F2D48B"/><stop offset="100%" stop-color="#DEB962"/>
-      </linearGradient>
-      <linearGradient id="g-peach" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FCE2C8"/><stop offset="55%" stop-color="#F0BE93"/><stop offset="100%" stop-color="#DC9F6E"/>
-      </linearGradient>
-      <linearGradient id="g-lavender" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#E1D6EC"/><stop offset="55%" stop-color="#C5B4D4"/><stop offset="100%" stop-color="#A691B8"/>
-      </linearGradient>
-      <linearGradient id="g-mint" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#CEEAE7"/><stop offset="55%" stop-color="#A3D0CC"/><stop offset="100%" stop-color="#7EB3AE"/>
-      </linearGradient>
-      <linearGradient id="g-brown" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#C7A788"/><stop offset="55%" stop-color="#A38162"/><stop offset="100%" stop-color="#806044"/>
-      </linearGradient>
-      <linearGradient id="g-caramel" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F2D4B0"/><stop offset="55%" stop-color="#D6B083"/><stop offset="100%" stop-color="#B88D5E"/>
-      </linearGradient>
-      <linearGradient id="g-hair" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#7B5C47"/><stop offset="60%" stop-color="#5F4433"/><stop offset="100%" stop-color="#493224"/>
-      </linearGradient>
-      <linearGradient id="g-skin" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FDE9D8"/><stop offset="65%" stop-color="#F8D6B9"/><stop offset="100%" stop-color="#EBC09E"/>
-      </linearGradient>
-      <linearGradient id="g-bag" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#F3DFC1"/><stop offset="60%" stop-color="#E0C39A"/><stop offset="100%" stop-color="#C4A274"/>
-      </linearGradient>
-      <radialGradient id="g-blush" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#F09486" stop-opacity="0.62"/>
-        <stop offset="100%" stop-color="#F09486" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-  </svg>
   <div id="app" class="app-shell"></div>
   <canvas id="confetti-canvas"></canvas>
 
   <script>
-// ... existing code ...
     /*************************************************************************
-     * 2. UPGRADED WATERCOLOR PICTURE-BOOK SVG ILLUSTRATIONS
-     *    - Warm dark brown rounded outlines: #5A4031 (inner details: #7A5B47)
-     *    - Muted Morandi & warm earth watercolor gradients
-     *    - Layered translucent washes & creamy white rounded highlights
-     *    - ZERO text inside any item SVG
-     *    - ZERO faces on inanimate objects (clothing, tableware, stationery, cart)
-     *    - Cute friendly faces ONLY on animal plush toys & girl mascot
+     * 1. SOUND EFFECTS (Web Audio API) & CANTONESE SPEECH (Web Speech API)
      *************************************************************************/
-    const S = 'stroke="#5A4031" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
-    const S2 = 'stroke="#7A5B47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
-    const ST = 'stroke="#5A4031" stroke-width="1.4" stroke-dasharray="2.5 2.5" stroke-linecap="round" opacity="0.45"';
-    const SH = 'fill="#5A4031" opacity="0.11"';
-    const HI = 'fill="#FFFDF9" opacity="0.58"';
+    let audioCtx = null;
 
-    // Reusable cute blush with tiny diagonal strokes (matching reference image 1)
-    const blush = (cx, cy, r = 5.5) => `
-      <ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * 0.62}" fill="url(#g-blush)"/>
-      <path d="M${cx - 2.4} ${cy + 1} L${cx - 1.2} ${cy - 1} M${cx} ${cy + 1} L${cx + 1.2} ${cy - 1} M${cx + 2.4} ${cy + 1} L${cx + 3.4} ${cy - 1}" stroke="#E07D70" stroke-width="0.9" stroke-linecap="round" opacity="0.55"/>
-    `;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
 
-    // Reusable cute sparkly eye (matching reference image 1)
-    const eye = (cx, cy, r = 3.2) => `
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#4A3224"/>
-      <circle cx="${cx - r * 0.34}" cy="${cy - r * 0.34}" r="${r * 0.36}" fill="#FFFFFF"/>
-    `;
+    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playPop(high = true) {
+      playTone(high ? 580 : 400, 0.09, 'sine', 0.15);
+    }
+
+    function playKeypad() {
+      playTone(500, 0.06, 'triangle', 0.1);
+    }
+
+    function playError() {
+      playTone(260, 0.16, 'triangle', 0.16, 0);
+      playTone(210, 0.22, 'triangle', 0.16, 0.12);
+    }
+
+    function playChime(step) {
+      // Friendly pentatonic ascending notes for counting 1..5
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+      const freq = notes[Math.min(Math.max(step - 1, 0), notes.length - 1)];
+      playTone(freq, 0.28, 'sine', 0.18, 0);
+      playTone(freq * 2, 0.18, 'sine', 0.06, 0.02);
+    }
+
+    function playOctopusDood() {
+      // Iconic pleasant Hong Kong Octopus "Dood!"
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.24, ctx.currentTime + 0.01);
+        gain.gain.setValueAtTime(0.24, ctx.currentTime + 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.28);
+      } catch (e) {}
+    }
+
+    function playCoinClink() {
+      playTone(1318.5, 0.14, 'sine', 0.16, 0);
+      playTone(1975.5, 0.22, 'sine', 0.12, 0.05);
+    }
+
+    function playSuccessFanfare() {
+      const melody = [
+        [523.25, 0],
+        [659.25, 0.11],
+        [783.99, 0.22],
+        [1046.5, 0.34]
+      ];
+      melody.forEach(([f, d]) => playTone(f, 0.35, 'triangle', 0.16, d));
+    }
+
+    // Cantonese speech helper
+    let hkVoice = null;
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      hkVoice = voices.find(v => v.lang === 'zh-HK' || v.lang === 'zh_HK') ||
+                voices.find(v => v.lang && v.lang.toLowerCase().includes('hk')) ||
+                voices.find(v => v.lang && v.lang.toLowerCase().includes('yue')) ||
+                null;
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakHK(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-HK';
+        if (hkVoice) utter.voice = hkVoice;
+        utter.rate = 0.88; // Gentle pace for 4-6 year olds
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // Proper Cantonese numeral mapping (兩 instead of 二!)
+    const CANTONESE_NUMS = ['', '一', '兩', '三', '四', '五'];
+    function formatPhrase(qty, mw, name) {
+      const numWord = CANTONESE_NUMS[qty] || String(qty);
+      return `${numWord}${mw}${name}`;
+    }
+
+    /*************************************************************************
+     * 2. CUSTOM IRASUTOYA-STYLE INLINE SVG ILLUSTRATIONS (39 ITEM VARIANTS)
+     *    - Strict dark brown outline: #5D4037, rounded caps/joins
+     *    - Soft pastel flat fills with gentle shading
+     *    - ZERO text inside any SVG
+     *    - ZERO faces on objects (clothing, tableware, stationery, basket)
+     *    - Cute friendly faces ONLY on animal plush toys
+     *************************************************************************/
+    const S = 'stroke="#5D4037" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+    const S2 = 'stroke="#5D4037" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 
     const SVGS = {
-      // --- 3/4 PERSPECTIVE SHOPPING CART (Inspired by Reference Image 2, NO FACE) ---
-      shopping_cart: `
-        <svg viewBox="0 0 140 120" class="w-full h-full">
-          <!-- Soft ground shadow -->
-          <ellipse cx="68" cy="106" rx="44" ry="7" fill="#5A4031" opacity="0.09"/>
-          <!-- Back wheels -->
-          <g>
-            <circle cx="44" cy="96" r="8" fill="url(#g-gray-dark)" ${S}/>
-            <circle cx="44" cy="96" r="3" fill="url(#g-gray)" ${S2}/>
-            <path d="M40 84 L48 84 L46 95 L42 95 Z" fill="url(#g-gray)" ${S2}/>
-            <circle cx="80" cy="84" r="7" fill="url(#g-gray-dark)" ${S}/>
-            <circle cx="80" cy="84" r="2.5" fill="url(#g-gray)" ${S2}/>
-            <path d="M77 74 L83 74 L82 83 L78 83 Z" fill="url(#g-gray)" ${S2}/>
-          </g>
-          <!-- Lower chassis frame -->
-          <path d="M36 86 L72 98 L108 82 L78 74 Z" fill="none" stroke="#5A4031" stroke-width="6.5" stroke-linejoin="round"/>
-          <path d="M36 86 L72 98 L108 82 L78 74 Z" fill="none" stroke="url(#g-gray)" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M48 89 L84 76 M59 93 L95 79" stroke="#7A5B47" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Support legs -->
-          <path d="M104 82 L104 68 Q104 62 96 62 L66 72" fill="none" stroke="#5A4031" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M104 82 L104 68 Q104 62 96 62 L66 72" fill="none" stroke="url(#g-gray)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M88 89 L88 76 Q88 68 78 68" fill="none" stroke="#5A4031" stroke-width="6" stroke-linecap="round"/>
-          <path d="M88 89 L88 76 Q88 68 78 68" fill="none" stroke="url(#g-gray)" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- Back wireframe wall -->
-          <path d="M24 38 L78 24 L112 30 L102 62 L32 68 Z" fill="#EFEAE2" opacity="0.45"/>
-          <path d="M36 35 L42 66 M48 32 L53 65 M60 29 L64 64 M72 26 L75 63 M86 26 L84 62 M98 28 L94 61" stroke="#8E877F" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M26 48 L108 39 M29 58 L105 50" stroke="#8E877F" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- Basket main outline & handle posts -->
-          <path d="M78 24 L82 14 M112 30 L118 19" fill="none" stroke="#5A4031" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M78 24 L82 14 M112 30 L118 19" fill="none" stroke="url(#g-gray)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M24 38 L78 24 L112 30 L64 46 Z" fill="none" stroke="#5A4031" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M24 38 L78 24 L112 30 L64 46 Z" fill="none" stroke="url(#g-gray)" stroke-width="2.6" stroke-linejoin="round"/>
-          <!-- Front wireframe basket body -->
-          <path d="M24 38 L32 68 L66 76 L102 62 L112 30 L64 46 Z" fill="none" stroke="#5A4031" stroke-width="5.5" stroke-linejoin="round"/>
-          <path d="M24 38 L32 68 L66 76 L102 62 L112 30 L64 46 Z" fill="none" stroke="url(#g-gray)" stroke-width="2.4" stroke-linejoin="round"/>
-          <!-- Front vertical ribs -->
-          <path d="M34 40 L40 70 M44 42 L49 72 M54 44 L58 74 M64 46 L66 76 M74 42 L74 72 M84 39 L82 69 M94 36 L91 66 M103 33 L98 63" stroke="#5A4031" stroke-width="2" stroke-linecap="round"/>
-          <path d="M34 40 L40 70 M44 42 L49 72 M54 44 L58 74 M64 46 L66 76 M74 42 L74 72 M84 39 L82 69 M94 36 L91 66 M103 33 L98 63" stroke="#C9C3BC" stroke-width="0.9" stroke-linecap="round"/>
-          <!-- Front horizontal ribs -->
-          <path d="M27 49 L65 57 L108 42 M30 59 L66 67 L105 52" fill="none" stroke="#5A4031" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 49 L65 57 L108 42 M30 59 L66 67 L105 52" fill="none" stroke="#D1CBC4" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Coral-red chunky handle (signature detail from Reference Image 2) -->
-          <rect x="82" y="10" width="38" height="8.5" rx="4" transform="rotate(9 101 14)" fill="url(#g-coral)" ${S}/>
-          <rect x="78" y="9" width="8" height="10" rx="3.5" transform="rotate(9 82 14)" fill="url(#g-coral)" ${S}/>
-          <rect x="114" y="14" width="8" height="10" rx="3.5" transform="rotate(9 118 19)" fill="url(#g-coral)" ${S}/>
-          <path d="M88 12.5 L112 16" stroke="#F7B8A8" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-          <!-- Front wheels -->
-          <g>
-            <circle cx="70" cy="106" r="8.5" fill="url(#g-gray-dark)" ${S}/>
-            <circle cx="70" cy="106" r="3" fill="url(#g-gray)" ${S2}/>
-            <path d="M66 94 L74 94 L72 105 L68 105 Z" fill="url(#g-gray)" ${S2}/>
-            <circle cx="106" cy="92" r="8" fill="url(#g-gray-dark)" ${S}/>
-            <circle cx="106" cy="92" r="3" fill="url(#g-gray)" ${S2}/>
-            <path d="M102 80 L110 80 L108 91 L104 91 Z" fill="url(#g-gray)" ${S2}/>
-          </g>
-        </svg>`,
-
-      // --- GIRL MASCOT (Inspired by Reference Image 1) ---
-      girl_mascot: `
-        <svg viewBox="0 0 120 130" class="w-full h-full">
-          <!-- Back bob hair -->
-          <path d="M26 62 C24 28 38 14 60 14 C82 14 96 28 94 62 C94 76 99 88 90 92 C82 95 76 90 76 86 L44 86 C44 90 38 95 30 92 C21 88 26 76 26 62 Z" fill="url(#g-hair)" ${S}/>
-          <!-- Sweater body (dusty coral-pink from Image 1) -->
-          <path d="M34 94 C36 86 48 84 60 84 C72 84 84 86 86 94 L94 122 Q60 126 26 122 Z" fill="url(#g-pink)" ${S}/>
-          <path d="M40 100 Q46 112 42 122 M80 100 Q74 112 78 122" fill="none" ${S2} opacity="0.5"/>
-          <path d="M36 114 Q60 119 84 114 L86 121 Q60 125 34 121 Z" ${SH}/>
-          <!-- Neck & gentle shadow -->
-          <rect x="52" y="76" width="16" height="12" rx="5" fill="url(#g-skin)" ${S}/>
-          <path d="M53 81 Q60 85 67 81" fill="none" stroke="#D9A886" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Ears -->
-          <circle cx="31" cy="60" r="6.5" fill="url(#g-skin)" ${S}/>
-          <circle cx="89" cy="60" r="6.5" fill="url(#g-skin)" ${S}/>
-          <path d="M30 58 Q33 60 31 62 M90 58 Q87 60 89 62" fill="none" ${S2}/>
-          <!-- Face -->
-          <ellipse cx="60" cy="56" rx="28" ry="26" fill="url(#g-skin)" ${S}/>
-          <!-- Bangs -->
-          <path d="M32 52 C32 30 44 20 60 20 C76 20 88 30 88 52 C82 48 79 40 76 42 C72 45 68 48 64 42 C60 36 58 46 52 46 C46 46 44 38 40 44 C37 48 35 50 32 52 Z" fill="url(#g-hair)" ${S}/>
-          <!-- Soft hair sheen -->
-          <path d="M44 28 Q52 24 62 25 M70 27 Q76 29 79 33" fill="none" stroke="#A6856D" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-          <!-- Yellow-pink flower hairclip (Image 1 signature) -->
-          <g transform="translate(79, 39) rotate(12)">
-            <circle cx="0" cy="-4.5" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="4.3" cy="-1.4" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="2.7" cy="3.6" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="-2.7" cy="3.6" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="-4.3" cy="-1.4" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="0" cy="0" r="2.8" fill="url(#g-pink)" stroke="#5A4031" stroke-width="1.2"/>
-          </g>
-          <!-- Eyebrows -->
-          <path d="M44 50 Q48 48 52 50 M68 50 Q72 48 76 50" fill="none" ${S2}/>
-          <!-- Sparkly eyes -->
-          ${eye(48, 57, 3.8)}
-          ${eye(72, 57, 3.8)}
-          <!-- Soft blush with diagonal lines -->
-          ${blush(41, 64, 6)}
-          ${blush(79, 64, 6)}
-          <!-- Tiny nose -->
-          <path d="M59 62 Q60 63.5 61 62" fill="none" ${S2}/>
-          <!-- Warm open smile -->
-          <path d="M53 68 Q60 76 67 68 Z" fill="#D97366" ${S}/>
-          <path d="M56 71.5 Q60 74.5 64 71.5" fill="#F29E91"/>
-          <!-- Cute folded hands in front -->
-          <ellipse cx="48" cy="112" rx="7" ry="6" fill="url(#g-skin)" ${S}/>
-          <ellipse cx="72" cy="112" rx="7" ry="6" fill="url(#g-skin)" ${S}/>
-        </svg>`,
-
-      // --- GIRL HAPPY CELEBRATING (Success Screen) ---
-      girl_happy: `
-        <svg viewBox="0 0 140 135" class="w-full h-full">
-          <!-- Back bob hair -->
-          <path d="M36 62 C34 28 48 14 70 14 C92 14 106 28 104 62 C104 76 109 88 100 92 C92 95 86 90 86 86 L54 86 C54 90 48 95 40 92 C31 88 36 76 36 62 Z" fill="url(#g-hair)" ${S}/>
-          <!-- Raised cheering sleeves -->
-          <path d="M44 92 L24 72 Q19 67 25 62 Q31 58 36 64 L52 84" fill="url(#g-pink)" ${S}/>
-          <path d="M96 92 L116 72 Q121 67 115 62 Q109 58 104 64 L88 84" fill="url(#g-pink)" ${S}/>
-          <circle cx="24" cy="65" r="6" fill="url(#g-skin)" ${S}/>
-          <circle cx="116" cy="65" r="6" fill="url(#g-skin)" ${S}/>
-          <!-- Sweater body -->
-          <path d="M44 92 C46 86 58 84 70 84 C82 84 94 86 96 92 L102 124 Q70 128 38 124 Z" fill="url(#g-pink)" ${S}/>
-          <!-- Neck -->
-          <rect x="62" y="76" width="16" height="12" rx="5" fill="url(#g-skin)" ${S}/>
-          <!-- Ears -->
-          <circle cx="41" cy="60" r="6.5" fill="url(#g-skin)" ${S}/>
-          <circle cx="99" cy="60" r="6.5" fill="url(#g-skin)" ${S}/>
-          <!-- Face -->
-          <ellipse cx="70" cy="56" rx="28" ry="26" fill="url(#g-skin)" ${S}/>
-          <!-- Bangs -->
-          <path d="M42 52 C42 30 54 20 70 20 C86 20 98 30 98 52 C92 48 89 40 86 42 C82 45 78 48 74 42 C70 36 68 46 62 46 C56 46 54 38 50 44 C47 48 45 50 42 52 Z" fill="url(#g-hair)" ${S}/>
-          <path d="M54 28 Q62 24 72 25" fill="none" stroke="#A6856D" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-          <!-- Flower hairclip -->
-          <g transform="translate(89, 39) rotate(12)">
-            <circle cx="0" cy="-4.5" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="4.3" cy="-1.4" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="2.7" cy="3.6" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="-2.7" cy="3.6" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="-4.3" cy="-1.4" r="3.5" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.4"/>
-            <circle cx="0" cy="0" r="2.8" fill="url(#g-pink)" stroke="#5A4031" stroke-width="1.2"/>
-          </g>
-          <!-- Happy curved eyes -->
-          <path d="M53 57 Q58 51 63 57 M77 57 Q82 51 87 57" fill="none" stroke="#4A3224" stroke-width="3" stroke-linecap="round"/>
-          ${blush(50, 64, 6.5)}
-          ${blush(90, 64, 6.5)}
-          <!-- Big happy smile -->
-          <path d="M62 67 Q70 77 78 67 Z" fill="#D97366" ${S}/>
-          <path d="M65 71 Q70 75 75 71" fill="#F29E91"/>
-          <!-- Little sparkle stars -->
-          <path d="M22 36 L24 41 L29 43 L24 45 L22 50 L20 45 L15 43 L20 41 Z" fill="url(#g-yellow)" stroke="#5A4031" stroke-width="1.2"/>
-          <path d="M118 32 L119.5 36 L123.5 37.5 L119.5 39 L118 43 L116.5 39 L112.5 37.5 L116.5 36 Z" fill="url(#g-coral)" stroke="#5A4031" stroke-width="1.2"/>
+      // --- WELCOME SHOPPING BASKET (NO FACE) ---
+      welcome_basket: `
+        <svg viewBox="0 0 180 140" class="w-full h-full">
+          <!-- Cute awning -->
+          <path d="M22 44 L36 16 L144 16 L158 44 Z" fill="#FFAB91" ${S}/>
+          <path d="M52 16 L46 44 M76 16 L74 44 M104 16 L106 44 M128 16 L134 44" ${S2} opacity="0.6"/>
+          <path d="M22 44 Q33 56 45 44 Q57 56 69 44 Q80 56 90 44 Q100 56 111 44 Q123 56 135 44 Q147 56 158 44" fill="#FFE0B2" ${S}/>
+          <!-- Soft shadow under basket -->
+          <ellipse cx="90" cy="126" rx="48" ry="8" fill="#EFE5DC"/>
+          <!-- Basket handles -->
+          <path d="M62 78 C62 52 118 52 118 78" fill="none" stroke="#8D6E63" stroke-width="6" stroke-linecap="round"/>
+          <path d="M62 78 C62 52 118 52 118 78" fill="none" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+          <!-- Items peeking out (NO FACES) -->
+          <rect x="66" y="64" width="16" height="22" rx="5" fill="#90CAF9" ${S2}/>
+          <circle cx="96" cy="70" r="11" fill="#A5D6A7" ${S2}/>
+          <rect x="104" y="62" width="10" height="24" rx="4" transform="rotate(14 109 74)" fill="#FFF59D" ${S2}/>
+          <!-- Basket body -->
+          <path d="M44 78 L136 78 L124 122 Q122 126 116 126 L64 126 Q58 126 56 122 Z" fill="#FFE082" ${S}/>
+          <!-- Basket rim -->
+          <rect x="40" y="74" width="100" height="10" rx="5" fill="#FFCA28" ${S}/>
+          <!-- Basket weave lines -->
+          <path d="M56 92 L124 92 M58 104 L122 104 M61 115 L119 115" ${S2} opacity="0.5"/>
+          <path d="M68 84 L73 125 M90 84 L90 125 M112 84 L107 125" ${S2} opacity="0.5"/>
         </svg>`,
 
       // ======================== CLOTHING (衣物店 - NO FACES) ========================
       long_sleeve: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="30" ry="4.5" ${SH}/>
-          <path d="M38 24 L20 34 L12 72 L26 76 L34 48 L34 98 Q60 101 86 98 L86 48 L94 76 L108 72 L100 34 L82 24 Q60 36 38 24 Z" fill="url(#g-blue)" ${S}/>
-          <!-- Watercolor shading -->
-          <path d="M35 89 Q60 92 85 89 L85 97 Q60 100 35 97 Z" ${SH}/>
-          <path d="M13 67 L27 71 L25 75 L12 71 Z M107 67 L93 71 L95 75 L108 71 Z" ${SH}/>
-          <path d="M76 42 L85 48 L85 96 L78 96 Z" ${SH}/>
-          <!-- Soft highlight -->
-          <path d="M40 38 Q44 58 41 80" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+          <path d="M38 24 L20 34 L12 72 L26 76 L34 48 L34 98 L86 98 L86 48 L94 76 L108 72 L100 34 L82 24 Q60 36 38 24 Z" fill="#90CAF9" ${S}/>
+          <!-- Soft shading -->
+          <path d="M35 90 L85 90 L85 97 L35 97 Z" fill="#64B5F6" opacity="0.6"/>
+          <path d="M13 67 L27 71 L25 75 L12 71 Z" fill="#64B5F6" opacity="0.7"/>
+          <path d="M107 67 L93 71 L95 75 L108 71 Z" fill="#64B5F6" opacity="0.7"/>
           <!-- Collar -->
-          <path d="M43 24 Q60 39 77 24" fill="none" ${S}/>
-          <path d="M47 25 Q60 34 73 25" fill="#E3EFF5" ${S2}/>
-          <!-- Plain pocket -->
-          <path d="M66 49 H78 V59 Q78 64 72 64 Q66 64 66 59 Z" fill="#C9E0EC" ${S2}/>
+          <path d="M42 24 Q60 40 78 24" fill="none" ${S}/>
+          <path d="M46 25 Q60 34 74 25" fill="#E3F2FD" ${S2}/>
+          <!-- Cute plain pocket -->
+          <path d="M66 48 H78 V58 Q78 63 72 63 Q66 63 66 58 Z" fill="#BBDEFB" ${S2}/>
         </svg>`,
 
       short_sleeve: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="101" rx="28" ry="4.5" ${SH}/>
-          <path d="M38 24 L18 36 L26 56 L36 50 L36 96 Q60 99 84 96 L84 50 L94 56 L102 36 L82 24 Q60 36 38 24 Z" fill="url(#g-pink)" ${S}/>
-          <!-- Decorative soft cream stripes -->
-          <path d="M37 56 Q60 58 83 56 M37 68 Q60 70 83 68" fill="none" stroke="#FFF9F5" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
-          <path d="M37 88 Q60 91 83 88 L83 95 Q60 98 37 95 Z" ${SH}/>
-          <path d="M75 46 L83 50 L83 95 L77 95 Z" ${SH}/>
-          <!-- Re-stroke side edges over stripes -->
-          <path d="M36 50 L36 96 M84 50 L84 96" fill="none" ${S}/>
+          <path d="M38 24 L18 36 L26 56 L36 50 L36 96 L84 96 L84 50 L94 56 L102 36 L82 24 Q60 36 38 24 Z" fill="#FFCC80" ${S}/>
+          <path d="M37 88 L83 88 L83 95 L37 95 Z" fill="#FFB74D" opacity="0.6"/>
           <!-- Collar -->
-          <path d="M43 24 Q60 39 77 24" fill="none" ${S}/>
-          <path d="M47 25 Q60 33 73 25" fill="#FBE8E5" ${S2}/>
+          <path d="M42 24 Q60 40 78 24" fill="none" ${S}/>
+          <path d="M46 25 Q60 33 74 25" fill="#FFF3E0" ${S2}/>
+          <!-- Simple decorative stripes -->
+          <path d="M38 56 H82 M38 68 H82" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+          <path d="M36 50 L36 96 M84 50 L84 96" fill="none" ${S}/>
         </svg>`,
 
       jacket: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="30" ry="4.5" ${SH}/>
-          <path d="M40 24 Q60 12 80 24" fill="url(#g-coral)" ${S}/>
-          <path d="M38 24 L18 34 L12 76 L26 80 L34 50 L34 98 L86 98 L86 50 L94 80 L108 76 L102 34 L82 24 Z" fill="url(#g-peach)" ${S}/>
+          <!-- Hood back -->
+          <path d="M40 24 Q60 12 80 24" fill="#EF9A9A" ${S}/>
+          <!-- Body & sleeves -->
+          <path d="M38 24 L18 34 L12 76 L26 80 L34 50 L34 98 L86 98 L86 50 L94 80 L108 76 L102 34 L82 24 Z" fill="#EF9A9A" ${S}/>
           <!-- Cuffs & hem -->
-          <rect x="34" y="90" width="52" height="8" rx="2" fill="url(#g-coral)" ${S2}/>
-          <path d="M13 70 L27 74 L26 80 L12 76 Z M107 70 L93 74 L94 80 L108 76 Z" fill="url(#g-coral)" ${S2}/>
-          <!-- Zipper & inner collar -->
-          <path d="M42 24 L60 37 L78 24" fill="#FCECE0" ${S}/>
-          <path d="M60 30 L60 98" ${S}/>
-          <circle cx="60" cy="45" r="2.8" fill="url(#g-yellow)" ${S2}/>
+          <rect x="34" y="90" width="52" height="8" rx="2" fill="#E57373" ${S2}/>
+          <path d="M13 70 L27 74 L26 80 L12 76 Z" fill="#E57373" ${S2}/>
+          <path d="M107 70 L93 74 L94 80 L108 76 Z" fill="#E57373" ${S2}/>
+          <!-- Center zipper & collar -->
+          <path d="M60 28 L60 98" ${S}/>
+          <path d="M42 24 L60 36 L78 24" fill="#FFCDD2" ${S}/>
+          <circle cx="60" cy="44" r="3" fill="#FFF59D" ${S2}/>
           <!-- Pockets -->
-          <rect x="40" y="68" width="12" height="12" rx="3" fill="#FCE8D8" ${S2}/>
-          <rect x="68" y="68" width="12" height="12" rx="3" fill="#FCE8D8" ${S2}/>
-          <!-- Soft shading -->
-          <path d="M40 38 V60" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+          <path d="M40 68 L52 68 L52 80 L40 80 Z" rx="3" fill="#FFCDD2" ${S2}/>
+          <path d="M68 68 L80 68 L80 80 L68 80 Z" rx="3" fill="#FFCDD2" ${S2}/>
         </svg>`,
 
       long_pants: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="28" ry="4" ${SH}/>
-          <path d="M36 22 H84 L88 98 H67 L60 52 L53 98 H32 Z" fill="url(#g-indigo)" ${S}/>
-          <rect x="36" y="22" width="48" height="10" rx="2" fill="#677799" ${S}/>
-          <circle cx="60" cy="27" r="2.5" fill="url(#g-yellow)" ${S2}/>
+          <path d="M36 22 H84 L88 98 H67 L60 52 L53 98 H32 Z" fill="#7986CB" ${S}/>
+          <!-- Waistband -->
+          <rect x="36" y="22" width="48" height="10" rx="2" fill="#5C6BC0" ${S}/>
+          <circle cx="60" cy="27" r="2.5" fill="#FFF59D" ${S2}/>
+          <!-- Fly & pockets -->
           <path d="M60 32 V46" ${S2}/>
-          <path d="M36 37 Q46 39 48 49 M84 37 Q74 39 72 49" fill="none" ${S2}/>
-          <!-- Highlight & shadow -->
-          <path d="M43 56 L40 88 M77 56 L80 88" stroke="#C5CFE3" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
-          <path d="M50 56 L48 97 H53 L60 52 Z M70 56 L72 97 H67 L60 52 Z" ${SH}/>
+          <path d="M36 36 Q46 38 48 48" fill="none" ${S2}/>
+          <path d="M84 36 Q74 38 72 48" fill="none" ${S2}/>
+          <!-- Soft highlight -->
+          <path d="M43 58 L40 88 M77 58 L80 88" stroke="#9FA8DA" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
         </svg>`,
 
       shorts: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="88" rx="32" ry="4.5" ${SH}/>
-          <path d="M30 30 H90 L94 82 H66 L60 60 L54 82 H26 Z" fill="url(#g-sage)" ${S}/>
-          <rect x="30" y="30" width="60" height="11" rx="3" fill="#82A37E" ${S}/>
-          <path d="M56 41 Q52 50 48 52 M64 41 Q68 50 72 52" fill="none" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round"/>
-          <path d="M56 41 Q52 50 48 52 M64 41 Q68 50 72 52" fill="none" ${S2}/>
-          <path d="M31 46 Q41 49 43 59 M89 46 Q79 49 77 59" fill="none" ${S2}/>
-          <path d="M38 56 L36 74" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+          <path d="M30 30 H90 L94 82 H66 L60 60 L54 82 H26 Z" fill="#A5D6A7" ${S}/>
+          <!-- Waistband -->
+          <rect x="30" y="30" width="60" height="11" rx="3" fill="#81C784" ${S}/>
+          <!-- Drawstring -->
+          <path d="M56 41 Q52 50 48 52 M64 41 Q68 50 72 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 41 Q52 50 48 52 M64 41 Q68 50 72 52" fill="none" stroke="#5D4037" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Pockets -->
+          <path d="M31 46 Q41 49 43 59" fill="none" ${S2}/>
+          <path d="M89 46 Q79 49 77 59" fill="none" ${S2}/>
         </svg>`,
 
       long_skirt: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="34" ry="4.5" ${SH}/>
-          <path d="M42 22 H78 L96 96 Q60 104 24 96 Z" fill="url(#g-pink)" ${S}/>
-          <rect x="41" y="20" width="38" height="10" rx="3" fill="#D47E75" ${S}/>
-          <!-- Soft watercolor pleat washes -->
-          <path d="M50 32 L38 95 L46 96 Z M70 32 L74 96 L84 95 Z" ${SH}/>
-          <path d="M50 32 L40 94 M60 32 L60 97 M70 32 L80 94" stroke="#9C5A53" stroke-width="1.8" stroke-linecap="round" opacity="0.4"/>
-          <!-- Subtle cream polka dots -->
-          <circle cx="48" cy="56" r="2.8" fill="#FFF7F5" opacity="0.85"/>
-          <circle cx="72" cy="56" r="2.8" fill="#FFF7F5" opacity="0.85"/>
-          <circle cx="60" cy="76" r="2.8" fill="#FFF7F5" opacity="0.85"/>
-          <circle cx="38" cy="82" r="2.8" fill="#FFF7F5" opacity="0.85"/>
-          <circle cx="82" cy="82" r="2.8" fill="#FFF7F5" opacity="0.85"/>
+          <path d="M42 22 H78 L96 96 Q60 104 24 96 Z" fill="#F48FB1" ${S}/>
+          <!-- Waistband -->
+          <rect x="41" y="20" width="38" height="10" rx="3" fill="#EC407A" ${S}/>
+          <!-- Soft pleats -->
+          <path d="M50 32 L40 94 M60 32 L60 97 M70 32 L80 94" stroke="#AD1457" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+          <!-- Subtle polka dots -->
+          <circle cx="48" cy="56" r="3" fill="#FCE4EC"/>
+          <circle cx="72" cy="56" r="3" fill="#FCE4EC"/>
+          <circle cx="60" cy="76" r="3" fill="#FCE4EC"/>
+          <circle cx="38" cy="82" r="3" fill="#FCE4EC"/>
+          <circle cx="82" cy="82" r="3" fill="#FCE4EC"/>
         </svg>`,
 
       short_skirt: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="89" rx="32" ry="4.5" ${SH}/>
-          <path d="M38 36 H82 L94 82 Q60 88 26 82 Z" fill="url(#g-lavender)" ${S}/>
-          <rect x="37" y="34" width="46" height="10" rx="3" fill="#A08BB5" ${S}/>
-          <path d="M48 45 L37 81 L45 82 Z M72 45 L75 82 L84 81 Z" ${SH}/>
-          <path d="M48 45 L40 81 M60 45 L60 83 M72 45 L80 81" stroke="#6B5680" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M38 36 H82 L94 82 Q60 88 26 82 Z" fill="#CE93D8" ${S}/>
+          <!-- Waistband -->
+          <rect x="37" y="34" width="46" height="10" rx="3" fill="#BA68C8" ${S}/>
+          <!-- Pleats -->
+          <path d="M48 45 L40 81 M60 45 L60 83 M72 45 L80 81" stroke="#6A1B9A" stroke-width="2.2" stroke-linecap="round" opacity="0.4"/>
         </svg>`,
 
       towel: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="96" rx="34" ry="4.5" ${SH}/>
-          <rect x="26" y="34" width="68" height="58" rx="10" fill="url(#g-mint)" ${S}/>
-          <rect x="26" y="76" width="68" height="16" rx="8" ${SH}/>
-          <rect x="26" y="28" width="68" height="46" rx="10" fill="url(#g-mint)" ${S}/>
-          <!-- Decorative weave stripes -->
-          <rect x="27" y="54" width="66" height="6" fill="#FFFDF9" opacity="0.85"/>
-          <rect x="27" y="63" width="66" height="4" fill="#7AB0AB" opacity="0.85"/>
+          <!-- Back layer -->
+          <rect x="26" y="34" width="68" height="58" rx="10" fill="#B2EBF2" ${S}/>
+          <!-- Front folded layer -->
+          <rect x="26" y="28" width="68" height="46" rx="10" fill="#80DEEA" ${S}/>
+          <!-- Decorative stripes -->
+          <rect x="27" y="54" width="66" height="6" fill="#FFFFFF" opacity="0.8"/>
+          <rect x="27" y="63" width="66" height="4" fill="#4DD0E1" opacity="0.9"/>
           <rect x="26" y="28" width="68" height="46" rx="10" fill="none" ${S}/>
-          <path d="M38 39 H60" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+          <!-- Soft fluff line -->
+          <path d="M38 40 H58" stroke="#E0F7FA" stroke-width="3" stroke-linecap="round"/>
         </svg>`,
 
       shoe_single: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="88" rx="38" ry="5" ${SH}/>
-          <path d="M26 74 L26 48 Q26 42 32 42 L44 42 Q48 54 62 56 L86 60 Q98 62 98 74 L98 78 L26 78 Z" fill="url(#g-coral)" ${S}/>
-          <path d="M80 59 Q98 62 98 74 L78 74 Q78 64 80 59 Z" fill="url(#g-cream)" ${S2}/>
-          <rect x="22" y="74" width="78" height="10" rx="5" fill="url(#g-cream)" ${S}/>
-          <path d="M26 80 H96" stroke="#C9BFB0" stroke-width="2" stroke-linecap="round"/>
-          <path d="M52 50 L60 54 M58 55 L66 58 M64 58 L72 60" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M36 64 Q48 62 58 66" fill="none" stroke="#F7C5B8" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Shoe body -->
+          <path d="M26 74 L26 48 Q26 42 32 42 L44 42 Q48 54 62 56 L86 60 Q98 62 98 74 L98 78 L26 78 Z" fill="#FF8A65" ${S}/>
+          <!-- Toe cap -->
+          <path d="M80 59 Q98 62 98 74 L78 74 Q78 64 80 59 Z" fill="#FFFFFF" ${S2}/>
+          <!-- Sole -->
+          <rect x="22" y="74" width="78" height="10" rx="5" fill="#FFFFFF" ${S}/>
+          <!-- Laces -->
+          <path d="M52 50 L60 54 M58 55 L66 58 M64 58 L72 60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <!-- Side stripe -->
+          <path d="M36 66 Q48 64 58 68" fill="none" stroke="#FFCCBC" stroke-width="3" stroke-linecap="round"/>
         </svg>`,
 
       shoe_pair: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
+          <!-- Left shoe (slightly behind) -->
           <g transform="translate(-8, -14) scale(0.72) translate(16, 20)">
-            <ellipse cx="60" cy="88" rx="38" ry="5" ${SH}/>
-            <path d="M26 74 L26 48 Q26 42 32 42 L44 42 Q48 54 62 56 L86 60 Q98 62 98 74 L98 78 L26 78 Z" fill="url(#g-coral)" ${S}/>
-            <path d="M80 59 Q98 62 98 74 L78 74 Q78 64 80 59 Z" fill="url(#g-cream)" ${S2}/>
-            <rect x="22" y="74" width="78" height="10" rx="5" fill="url(#g-cream)" ${S}/>
-            <path d="M52 50 L60 54 M58 55 L66 58" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M26 74 L26 48 Q26 42 32 42 L44 42 Q48 54 62 56 L86 60 Q98 62 98 74 L98 78 L26 78 Z" fill="#FF8A65" ${S}/>
+            <path d="M80 59 Q98 62 98 74 L78 74 Q78 64 80 59 Z" fill="#FFFFFF" ${S2}/>
+            <rect x="22" y="74" width="78" height="10" rx="5" fill="#FFFFFF" ${S}/>
+            <path d="M52 50 L60 54 M58 55 L66 58" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
           </g>
+          <!-- Right shoe (front) -->
           <g transform="translate(18, 12) scale(0.76) translate(10, 14)">
-            <ellipse cx="60" cy="88" rx="38" ry="5" ${SH}/>
-            <path d="M26 74 L26 48 Q26 42 32 42 L44 42 Q48 54 62 56 L86 60 Q98 62 98 74 L98 78 L26 78 Z" fill="url(#g-coral)" ${S}/>
-            <path d="M80 59 Q98 62 98 74 L78 74 Q78 64 80 59 Z" fill="url(#g-cream)" ${S2}/>
-            <rect x="22" y="74" width="78" height="10" rx="5" fill="url(#g-cream)" ${S}/>
-            <path d="M52 50 L60 54 M58 55 L66 58" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M26 74 L26 48 Q26 42 32 42 L44 42 Q48 54 62 56 L86 60 Q98 62 98 74 L98 78 L26 78 Z" fill="#FF7043" ${S}/>
+            <path d="M80 59 Q98 62 98 74 L78 74 Q78 64 80 59 Z" fill="#FFFFFF" ${S2}/>
+            <rect x="22" y="74" width="78" height="10" rx="5" fill="#FFFFFF" ${S}/>
+            <path d="M52 50 L60 54 M58 55 L66 58" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
           </g>
         </svg>`,
 
       sock_single: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="52" cy="99" rx="22" ry="4" ${SH}/>
-          <path d="M50 22 H74 V66 Q74 82 58 90 L42 94 Q30 96 28 84 Q26 74 38 70 L50 64 Z" fill="url(#g-yellow)" ${S}/>
-          <rect x="49" y="20" width="26" height="12" rx="4" fill="#E3BE66" ${S}/>
-          <path d="M51 39 H73" stroke="url(#g-coral)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 22 H74 V66 Q74 82 58 90 L42 94 Q30 96 28 84 Q26 74 38 70 L50 64 Z" fill="#FFF59D" ${S}/>
+          <!-- Cuff -->
+          <rect x="49" y="20" width="26" height="12" rx="4" fill="#FFD54F" ${S}/>
+          <!-- Stripes -->
+          <path d="M51 39 H73" stroke="#FF8A65" stroke-width="4" stroke-linecap="round"/>
           <path d="M50 22 V64 M74 22 V66" fill="none" ${S}/>
-          <path d="M28 84 Q30 95 40 94 Q36 80 38 70 Q26 74 28 84 Z" fill="#E3BE66" ${S2}/>
-          <path d="M62 72 Q72 72 72 80 Q65 88 58 88 Q58 76 62 72 Z" fill="#E3BE66" opacity="0.8"/>
+          <!-- Toe & heel -->
+          <path d="M28 84 Q30 95 40 94 Q36 80 38 70 Q26 74 28 84 Z" fill="#FFD54F" ${S2}/>
+          <path d="M62 72 Q72 72 72 80 Q65 88 58 88 Q58 76 62 72 Z" fill="#FFD54F" opacity="0.8"/>
         </svg>`,
 
       sock_pair: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
+          <!-- Left sock -->
           <g transform="translate(-14, 2) scale(0.84) translate(12, 8)">
-            <path d="M50 22 H74 V66 Q74 82 58 90 L42 94 Q30 96 28 84 Q26 74 38 70 L50 64 Z" fill="url(#g-yellow)" ${S}/>
-            <rect x="49" y="20" width="26" height="12" rx="4" fill="#E3BE66" ${S}/>
-            <path d="M51 39 H73" stroke="url(#g-coral)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M28 84 Q30 95 40 94 Q36 80 38 70 Q26 74 28 84 Z" fill="#E3BE66" ${S2}/>
+            <path d="M50 22 H74 V66 Q74 82 58 90 L42 94 Q30 96 28 84 Q26 74 38 70 L50 64 Z" fill="#FFF59D" ${S}/>
+            <rect x="49" y="20" width="26" height="12" rx="4" fill="#FFD54F" ${S}/>
+            <path d="M51 39 H73" stroke="#FF8A65" stroke-width="4" stroke-linecap="round"/>
+            <path d="M28 84 Q30 95 40 94 Q36 80 38 70 Q26 74 28 84 Z" fill="#FFD54F" ${S2}/>
           </g>
+          <!-- Right sock -->
           <g transform="translate(22, 6) scale(0.84) translate(12, 8)">
-            <path d="M50 22 H74 V66 Q74 82 58 90 L42 94 Q30 96 28 84 Q26 74 38 70 L50 64 Z" fill="url(#g-yellow)" ${S}/>
-            <rect x="49" y="20" width="26" height="12" rx="4" fill="#E3BE66" ${S}/>
-            <path d="M51 39 H73" stroke="url(#g-coral)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M28 84 Q30 95 40 94 Q36 80 38 70 Q26 74 28 84 Z" fill="#E3BE66" ${S2}/>
+            <path d="M50 22 H74 V66 Q74 82 58 90 L42 94 Q30 96 28 84 Q26 74 38 70 L50 64 Z" fill="#FFF59D" ${S}/>
+            <rect x="49" y="20" width="26" height="12" rx="4" fill="#FFD54F" ${S}/>
+            <path d="M51 39 H73" stroke="#FF8A65" stroke-width="4" stroke-linecap="round"/>
+            <path d="M28 84 Q30 95 40 94 Q36 80 38 70 Q26 74 28 84 Z" fill="#FFD54F" ${S2}/>
           </g>
         </svg>`,
 
@@ -628,309 +655,375 @@
       fork: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(30 60 60)">
-            <path d="M50 20 V42 Q50 52 56 54 V96 Q56 102 60 102 Q64 102 64 96 V54 Q70 52 70 42 V20" fill="url(#g-metal)" ${S}/>
+            <path d="M50 20 V42 Q50 52 56 54 V96 Q56 102 60 102 Q64 102 64 96 V54 Q70 52 70 42 V20" fill="#CFD8DC" ${S}/>
             <path d="M56 20 V38 M64 20 V38" ${S}/>
-            <path d="M59 58 V92" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <!-- Highlight -->
+            <path d="M59 60 V92" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
           </g>
         </svg>`,
 
       spoon: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(30 60 60)">
-            <path d="M56 52 V96 Q56 102 60 102 Q64 102 64 96 V52 Z" fill="url(#g-metal)" ${S}/>
-            <ellipse cx="60" cy="36" rx="13" ry="18" fill="url(#g-metal)" ${S}/>
-            <ellipse cx="60" cy="36" rx="9" ry="13" fill="url(#g-bowl-in)" opacity="0.7"/>
-            <ellipse cx="55" cy="31" rx="3" ry="6.5" ${HI}/>
+            <path d="M56 52 V96 Q56 102 60 102 Q64 102 64 96 V52 Z" fill="#CFD8DC" ${S}/>
+            <ellipse cx="60" cy="36" rx="13" ry="18" fill="#ECEFF1" ${S}/>
+            <ellipse cx="56" cy="32" rx="4" ry="8" fill="#FFFFFF" opacity="0.85"/>
           </g>
         </svg>`,
 
       plate: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="70" rx="42" ry="26" ${SH}/>
-          <ellipse cx="60" cy="63" rx="44" ry="29" fill="url(#g-cream)" ${S}/>
-          <ellipse cx="60" cy="61" rx="41" ry="26" fill="url(#g-cream)" ${S2}/>
-          <ellipse cx="60" cy="61" rx="28" ry="16" fill="url(#g-bowl-in)" ${S2}/>
-          <path d="M26 55 Q34 43 52 40" fill="none" stroke="#9BC0D4" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
-          <ellipse cx="44" cy="56" rx="6" ry="2.5" transform="rotate(-12 44 56)" ${HI}/>
+          <ellipse cx="60" cy="64" rx="44" ry="30" fill="#E3F2FD" ${S}/>
+          <ellipse cx="60" cy="62" rx="42" ry="27" fill="#FFFFFF" ${S}/>
+          <ellipse cx="60" cy="62" rx="28" ry="16" fill="#F5F9FF" ${S2}/>
+          <!-- Soft rim tint -->
+          <path d="M26 56 Q34 44 50 42" fill="none" stroke="#90CAF9" stroke-width="3" stroke-linecap="round"/>
         </svg>`,
 
-      // Creamy white bowl inspired directly by Reference Image 1!
       bowl: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="95" rx="24" ry="5" ${SH}/>
-          <!-- Foot ring -->
-          <path d="M44 84 L48 92 Q60 95 72 92 L76 84 Z" fill="#DDD5C6" ${S}/>
-          <!-- Outer body -->
-          <path d="M22 48 C22 79 38 87 60 87 C82 87 98 79 98 48 Z" fill="url(#g-cream)" ${S}/>
-          <!-- Soft warm shading on right/bottom of outer bowl -->
-          <path d="M72 56 C70 74 56 84 38 82 C46 86 54 87 60 87 C82 87 98 79 98 48 L88 48 C88 60 82 70 72 56 Z" ${SH}/>
-          <!-- Inner bowl opening (soft warm gray-beige wash like Image 1) -->
-          <ellipse cx="60" cy="48" rx="38" ry="13" fill="url(#g-cream)" ${S}/>
-          <ellipse cx="60" cy="48.5" rx="33" ry="10" fill="url(#g-bowl-in)"/>
-          <path d="M32 50 Q48 56 76 52" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-          <!-- Soft highlight -->
-          <path d="M30 60 Q32 72 40 78" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+          <!-- Base -->
+          <path d="M44 84 L48 92 H72 L76 84 Z" fill="#FFCCBC" ${S}/>
+          <!-- Bowl body -->
+          <path d="M22 48 C22 78 38 86 60 86 C82 86 98 78 98 48 Z" fill="#FFE0B2" ${S}/>
+          <!-- Inside opening -->
+          <ellipse cx="60" cy="48" rx="38" ry="12" fill="#FFF8E1" ${S}/>
+          <!-- Simple pattern stripe -->
+          <path d="M29 66 Q60 76 91 66" fill="none" stroke="#FF8A65" stroke-width="4" stroke-linecap="round"/>
         </svg>`,
 
       cup: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="55" cy="94" rx="24" ry="4.5" ${SH}/>
-          <path d="M80 46 H88 Q98 46 98 58 Q98 70 88 70 H80" fill="none" stroke="#5A4031" stroke-width="8" stroke-linecap="round"/>
-          <path d="M80 46 H88 Q98 46 98 58 Q98 70 88 70 H80" fill="none" stroke="url(#g-sage)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M30 34 H80 L76 84 Q75 90 68 90 H42 Q35 90 34 84 Z" fill="url(#g-sage)" ${S}/>
-          <path d="M64 38 L78 38 L75 84 Q74 89 68 89 H60 Z" ${SH}/>
-          <ellipse cx="55" cy="34" rx="25" ry="7" fill="url(#g-cream)" ${S}/>
-          <ellipse cx="55" cy="34.5" rx="20" ry="4.5" fill="url(#g-bowl-in)"/>
-          <path d="M38 48 L40 78" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+          <!-- Handle -->
+          <path d="M80 46 H88 Q98 46 98 58 Q98 70 88 70 H80" fill="none" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+          <path d="M80 46 H88 Q98 46 98 58 Q98 70 88 70 H80" fill="none" stroke="#A5D6A7" stroke-width="4" stroke-linecap="round"/>
+          <!-- Cup body -->
+          <path d="M30 34 H80 L76 84 Q75 90 68 90 H42 Q35 90 34 84 Z" fill="#C8E6C9" ${S}/>
+          <!-- Top rim -->
+          <ellipse cx="55" cy="34" rx="25" ry="7" fill="#FFFFFF" ${S}/>
+          <!-- Highlight -->
+          <path d="M38 48 L40 78" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
         </svg>`,
 
       knife: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(35 60 60)">
-            <path d="M54 20 Q68 22 68 58 H54 Z" fill="url(#g-metal)" ${S}/>
-            <path d="M58 26 V52" stroke="#FFFDF9" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-            <rect x="54" y="58" width="12" height="40" rx="5" fill="url(#g-brown)" ${S}/>
-            <circle cx="60" cy="68" r="2" fill="#4E372A"/>
-            <circle cx="60" cy="82" r="2" fill="#4E372A"/>
+            <!-- Blade -->
+            <path d="M54 20 Q68 22 68 58 H54 Z" fill="#ECEFF1" ${S}/>
+            <path d="M58 26 V52" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Handle -->
+            <rect x="54" y="58" width="12" height="40" rx="5" fill="#BCAAA4" ${S}/>
+            <circle cx="60" cy="68" r="2" fill="#5D4037"/>
+            <circle cx="60" cy="82" r="2" fill="#5D4037"/>
           </g>
         </svg>`,
 
       chopsticks: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <path d="M32 96 L72 22 L77 25 L36 98 Z" fill="url(#g-caramel)" ${S}/>
-          <path d="M64 37 L72 22 L77 25 L69 40 Z" fill="url(#g-coral)" ${S2}/>
-          <path d="M46 98 L86 24 L91 27 L50 100 Z" fill="url(#g-caramel)" ${S}/>
-          <path d="M78 39 L86 24 L91 27 L83 42 Z" fill="url(#g-coral)" ${S2}/>
+          <!-- Left stick -->
+          <path d="M32 96 L72 22 L77 25 L36 98 Z" fill="#D7CCC8" ${S}/>
+          <path d="M64 37 L72 22 L77 25 L69 40 Z" fill="#FFAB91" ${S2}/>
+          <!-- Right stick -->
+          <path d="M46 98 L86 24 L91 27 L50 100 Z" fill="#D7CCC8" ${S}/>
+          <path d="M78 39 L86 24 L91 27 L83 42 Z" fill="#FFAB91" ${S2}/>
         </svg>`,
 
       // ======================== TOY PLUSHIES (玩具公仔店 - CUTE FACES!) ========================
       cat: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="28" ry="4.5" ${SH}/>
-          <path d="M84 86 Q102 82 98 66" fill="none" stroke="#5A4031" stroke-width="9" stroke-linecap="round"/>
-          <path d="M84 86 Q102 82 98 66" fill="none" stroke="url(#g-peach)" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="60" cy="82" rx="26" ry="20" fill="url(#g-peach)" ${S}/>
-          <ellipse cx="60" cy="84" rx="14" ry="12" fill="#FFF8EE" opacity="0.8"/>
-          <path d="M36 42 L32 20 L52 32 Z M84 42 L88 20 L68 32 Z" fill="url(#g-peach)" ${S}/>
-          <path d="M37 38 L35 25 L47 32 Z M83 38 L85 25 L73 32 Z" fill="url(#g-pink)"/>
-          <ellipse cx="60" cy="52" rx="28" ry="23" fill="url(#g-peach)" ${S}/>
-          <path d="M60 29 V36 M53 31 L55 37 M67 31 L65 37" stroke="#C48554" stroke-width="2.6" stroke-linecap="round"/>
-          ${eye(49, 51, 3.2)} ${eye(71, 51, 3.2)}
-          ${blush(41, 57, 4.8)} ${blush(79, 57, 4.8)}
-          <polygon points="57.5,55 62.5,55 60,58" fill="#D97C72"/>
+          <!-- Tail -->
+          <path d="M84 86 Q102 82 98 66" fill="none" stroke="#FFCC80" stroke-width="8" stroke-linecap="round"/>
+          <path d="M84 86 Q102 82 98 66" fill="none" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="82" rx="26" ry="20" fill="#FFE0B2" ${S}/>
+          <!-- Ears -->
+          <path d="M36 42 L32 20 L52 32 Z" fill="#FFE0B2" ${S}/>
+          <path d="M84 42 L88 20 L68 32 Z" fill="#FFE0B2" ${S}/>
+          <path d="M37 38 L35 25 L47 32 Z" fill="#FFAB91"/>
+          <path d="M83 38 L85 25 L73 32 Z" fill="#FFAB91"/>
+          <!-- Head -->
+          <ellipse cx="60" cy="52" rx="28" ry="23" fill="#FFE0B2" ${S}/>
+          <!-- Stripes -->
+          <path d="M60 29 V36 M53 31 L55 37 M67 31 L65 37" stroke="#FFB74D" stroke-width="3" stroke-linecap="round"/>
+          <!-- Face -->
+          <circle cx="49" cy="51" r="3.2" fill="#5D4037"/>
+          <circle cx="71" cy="51" r="3.2" fill="#5D4037"/>
+          <ellipse cx="42" cy="57" rx="4" ry="2.2" fill="#FFAB91" opacity="0.7"/>
+          <ellipse cx="78" cy="57" rx="4" ry="2.2" fill="#FFAB91" opacity="0.7"/>
+          <polygon points="57,55 63,55 60,58" fill="#FF8A65"/>
           <path d="M55 60 Q60 64 65 60" fill="none" ${S2}/>
+          <!-- Whiskers -->
           <path d="M34 52 H24 M34 58 H24 M86 52 H96 M86 58 H96" ${S2}/>
-          <circle cx="48" cy="96" r="6" fill="url(#g-cream)" ${S2}/>
-          <circle cx="72" cy="96" r="6" fill="url(#g-cream)" ${S2}/>
-          <path d="M60 72 V94" ${ST}/>
+          <!-- Paws -->
+          <circle cx="48" cy="96" r="6" fill="#FFFFFF" ${S2}/>
+          <circle cx="72" cy="96" r="6" fill="#FFFFFF" ${S2}/>
         </svg>`,
 
       dog: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="26" ry="4.5" ${SH}/>
-          <ellipse cx="60" cy="84" rx="24" ry="18" fill="url(#g-caramel)" ${S}/>
-          <ellipse cx="32" cy="52" rx="10" ry="18" transform="rotate(14 32 52)" fill="url(#g-brown)" ${S}/>
-          <ellipse cx="88" cy="52" rx="10" ry="18" transform="rotate(-14 88 52)" fill="url(#g-brown)" ${S}/>
-          <ellipse cx="60" cy="50" rx="26" ry="23" fill="url(#g-caramel)" ${S}/>
-          <ellipse cx="60" cy="58" rx="11" ry="8" fill="#FFF8EE"/>
-          <ellipse cx="60" cy="55" rx="4.2" ry="2.8" fill="#5A4031"/>
-          <path d="M60 58 V61.5 M56 61.5 Q60 64.5 64 61.5" fill="none" ${S2}/>
-          ${eye(49, 46, 3.2)} ${eye(71, 46, 3.2)}
-          ${blush(41, 54, 4.5)} ${blush(79, 54, 4.5)}
-          <path d="M44 70 Q60 76 76 70" fill="none" stroke="url(#g-coral)" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="48" cy="96" r="6" fill="url(#g-cream)" ${S2}/>
-          <circle cx="72" cy="96" r="6" fill="url(#g-cream)" ${S2}/>
+          <!-- Body -->
+          <ellipse cx="60" cy="84" rx="24" ry="18" fill="#D7CCC8" ${S}/>
+          <!-- Floppy Ears -->
+          <ellipse cx="32" cy="52" rx="10" ry="18" transform="rotate(14 32 52)" fill="#A1887F" ${S}/>
+          <ellipse cx="88" cy="52" rx="10" ry="18" transform="rotate(-14 88 52)" fill="#A1887F" ${S}/>
+          <!-- Head -->
+          <ellipse cx="60" cy="50" rx="26" ry="23" fill="#D7CCC8" ${S}/>
+          <!-- Snout -->
+          <ellipse cx="60" cy="58" rx="11" ry="8" fill="#FFF8E1"/>
+          <ellipse cx="60" cy="55" rx="4.5" ry="3" fill="#5D4037"/>
+          <path d="M60 58 V62 M56 62 Q60 65 64 62" fill="none" ${S2}/>
+          <!-- Eyes -->
+          <circle cx="49" cy="46" r="3.2" fill="#5D4037"/>
+          <circle cx="71" cy="46" r="3.2" fill="#5D4037"/>
+          <ellipse cx="42" cy="54" rx="4" ry="2.2" fill="#FFAB91" opacity="0.6"/>
+          <ellipse cx="78" cy="54" rx="4" ry="2.2" fill="#FFAB91" opacity="0.6"/>
+          <!-- Collar -->
+          <path d="M44 70 Q60 76 76 70" fill="none" stroke="#EF5350" stroke-width="5" stroke-linecap="round"/>
+          <!-- Paws -->
+          <circle cx="48" cy="96" r="6" fill="#EFEBE9" ${S2}/>
+          <circle cx="72" cy="96" r="6" fill="#EFEBE9" ${S2}/>
         </svg>`,
 
       rabbit: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="24" ry="4" ${SH}/>
-          <ellipse cx="47" cy="28" rx="8" ry="20" transform="rotate(-8 47 28)" fill="url(#g-cream)" ${S}/>
-          <ellipse cx="73" cy="28" rx="8" ry="20" transform="rotate(8 73 28)" fill="url(#g-cream)" ${S}/>
-          <ellipse cx="47" cy="29" rx="4" ry="13" transform="rotate(-8 47 29)" fill="url(#g-pink)"/>
-          <ellipse cx="73" cy="29" rx="4" ry="13" transform="rotate(8 73 29)" fill="url(#g-pink)"/>
-          <ellipse cx="60" cy="86" rx="22" ry="16" fill="url(#g-cream)" ${S}/>
-          <ellipse cx="60" cy="58" rx="24" ry="20" fill="url(#g-cream)" ${S}/>
-          ${eye(50, 56, 3.1)} ${eye(70, 56, 3.1)}
-          ${blush(42, 62, 4.8)} ${blush(78, 62, 4.8)}
-          <circle cx="60" cy="60" r="2.2" fill="#E08B82"/>
+          <!-- Long Ears -->
+          <ellipse cx="47" cy="28" rx="8" ry="20" transform="rotate(-8 47 28)" fill="#FFFFFF" ${S}/>
+          <ellipse cx="73" cy="28" rx="8" ry="20" transform="rotate(8 73 28)" fill="#FFFFFF" ${S}/>
+          <ellipse cx="47" cy="29" rx="4" ry="13" transform="rotate(-8 47 29)" fill="#F8BBD0"/>
+          <ellipse cx="73" cy="29" rx="4" ry="13" transform="rotate(8 73 29)" fill="#F8BBD0"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="86" rx="22" ry="16" fill="#FFFFFF" ${S}/>
+          <!-- Head -->
+          <ellipse cx="60" cy="58" rx="24" ry="20" fill="#FFFFFF" ${S}/>
+          <!-- Face -->
+          <circle cx="50" cy="56" r="3" fill="#5D4037"/>
+          <circle cx="70" cy="56" r="3" fill="#5D4037"/>
+          <ellipse cx="43" cy="62" rx="4" ry="2.5" fill="#F8BBD0"/>
+          <ellipse cx="77" cy="62" rx="4" ry="2.5" fill="#F8BBD0"/>
+          <circle cx="60" cy="60" r="2.2" fill="#F48FB1"/>
           <path d="M56 64 Q60 67 64 64" fill="none" ${S2}/>
-          <circle cx="49" cy="96" r="5.5" fill="#FBE8E5" ${S2}/>
-          <circle cx="71" cy="96" r="5.5" fill="#FBE8E5" ${S2}/>
+          <!-- Paws -->
+          <circle cx="49" cy="96" r="5.5" fill="#FCE4EC" ${S2}/>
+          <circle cx="71" cy="96" r="5.5" fill="#FCE4EC" ${S2}/>
         </svg>`,
 
       elephant: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="26" ry="4" ${SH}/>
-          <ellipse cx="28" cy="52" rx="16" ry="20" fill="url(#g-gray)" ${S}/>
-          <ellipse cx="92" cy="52" rx="16" ry="20" fill="url(#g-gray)" ${S}/>
-          <ellipse cx="29" cy="52" rx="9" ry="12" fill="url(#g-pink)" opacity="0.65"/>
-          <ellipse cx="91" cy="52" rx="9" ry="12" fill="url(#g-pink)" opacity="0.65"/>
-          <ellipse cx="60" cy="82" rx="24" ry="18" fill="url(#g-gray)" ${S}/>
-          <circle cx="60" cy="52" r="24" fill="url(#g-gray)" ${S}/>
-          <path d="M54 58 Q54 78 66 78 Q72 78 72 72" fill="none" stroke="#5A4031" stroke-width="11" stroke-linecap="round"/>
-          <path d="M54 58 Q54 78 66 78 Q72 78 72 72" fill="none" stroke="url(#g-gray)" stroke-width="6" stroke-linecap="round"/>
-          ${eye(49, 48, 3.1)} ${eye(71, 48, 3.1)}
-          ${blush(42, 55, 4.2)} ${blush(78, 55, 4.2)}
-          <rect x="42" y="90" width="12" height="10" rx="4" fill="#A69F97" ${S2}/>
-          <rect x="66" y="90" width="12" height="10" rx="4" fill="#A69F97" ${S2}/>
+          <!-- Big Ears -->
+          <ellipse cx="28" cy="52" rx="16" ry="20" fill="#B0BEC5" ${S}/>
+          <ellipse cx="92" cy="52" rx="16" ry="20" fill="#B0BEC5" ${S}/>
+          <ellipse cx="29" cy="52" rx="9" ry="12" fill="#F8BBD0" opacity="0.6"/>
+          <ellipse cx="91" cy="52" rx="9" ry="12" fill="#F8BBD0" opacity="0.6"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="82" rx="24" ry="18" fill="#CFD8DC" ${S}/>
+          <!-- Head -->
+          <circle cx="60" cy="52" r="24" fill="#CFD8DC" ${S}/>
+          <!-- Trunk -->
+          <path d="M54 58 Q54 78 66 78 Q72 78 72 72" fill="none" stroke="#5D4037" stroke-width="11" stroke-linecap="round"/>
+          <path d="M54 58 Q54 78 66 78 Q72 78 72 72" fill="none" stroke="#CFD8DC" stroke-width="6" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="49" cy="48" r="3" fill="#5D4037"/>
+          <circle cx="71" cy="48" r="3" fill="#5D4037"/>
+          <!-- Feet -->
+          <rect x="42" y="90" width="12" height="10" rx="4" fill="#B0BEC5" ${S2}/>
+          <rect x="66" y="90" width="12" height="10" rx="4" fill="#B0BEC5" ${S2}/>
         </svg>`,
 
       lion: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="24" ry="4" ${SH}/>
-          <ellipse cx="60" cy="86" rx="20" ry="14" fill="url(#g-yellow)" ${S}/>
-          <circle cx="38" cy="30" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="82" cy="30" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="32" cy="50" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="88" cy="50" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="42" cy="68" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="78" cy="68" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="60" cy="24" r="10" fill="url(#g-coral)" ${S}/>
-          <circle cx="60" cy="48" r="24" fill="url(#g-coral)"/>
-          <circle cx="60" cy="50" r="21" fill="url(#g-yellow)" ${S}/>
-          ${eye(51, 47, 3.1)} ${eye(69, 47, 3.1)}
-          ${blush(44, 54, 4.2)} ${blush(76, 54, 4.2)}
-          <polygon points="56.5,52 63.5,52 60,56.5" fill="#8C674E"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="86" rx="20" ry="14" fill="#FFE082" ${S}/>
+          <!-- Fluffy Mane -->
+          <circle cx="60" cy="48" r="31" fill="#FF8A65" ${S} stroke-dasharray="1 0"/>
+          <circle cx="38" cy="30" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="82" cy="30" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="32" cy="50" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="88" cy="50" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="42" cy="68" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="78" cy="68" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="60" cy="24" r="10" fill="#FF8A65" ${S}/>
+          <circle cx="60" cy="48" r="24" fill="#FF8A65"/>
+          <!-- Face -->
+          <circle cx="60" cy="50" r="21" fill="#FFE082" ${S}/>
+          <circle cx="51" cy="47" r="3" fill="#5D4037"/>
+          <circle cx="69" cy="47" r="3" fill="#5D4037"/>
+          <polygon points="56,52 64,52 60,57" fill="#8D6E63"/>
           <path d="M55 60 Q60 63 65 60" fill="none" ${S2}/>
-          <circle cx="49" cy="96" r="5" fill="#E3BE66" ${S2}/>
-          <circle cx="71" cy="96" r="5" fill="#E3BE66" ${S2}/>
+          <!-- Paws -->
+          <circle cx="49" cy="96" r="5" fill="#FFD54F" ${S2}/>
+          <circle cx="71" cy="96" r="5" fill="#FFD54F" ${S2}/>
         </svg>`,
 
       tiger: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="24" ry="4" ${SH}/>
-          <ellipse cx="60" cy="84" rx="22" ry="16" fill="url(#g-peach)" ${S}/>
-          <circle cx="38" cy="34" r="9" fill="url(#g-peach)" ${S}/>
-          <circle cx="82" cy="34" r="9" fill="url(#g-peach)" ${S}/>
-          <ellipse cx="60" cy="52" rx="26" ry="22" fill="url(#g-peach)" ${S}/>
-          <path d="M60 30 V40 M52 32 L54 38 M68 32 L66 38" stroke="#5A4031" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M35 50 H42 M36 56 H42 M85 50 H78 M84 56 H78" stroke="#5A4031" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="60" cy="60" rx="10" ry="7" fill="#FFF8EE"/>
-          ${eye(50, 49, 3.1)} ${eye(70, 49, 3.1)}
-          ${blush(43, 55, 4)} ${blush(77, 55, 4)}
-          <polygon points="56.5,56 63.5,56 60,59.5" fill="#5A4031"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="84" rx="22" ry="16" fill="#FFB74D" ${S}/>
+          <!-- Ears -->
+          <circle cx="38" cy="34" r="9" fill="#FFB74D" ${S}/>
+          <circle cx="82" cy="34" r="9" fill="#FFB74D" ${S}/>
+          <!-- Head -->
+          <ellipse cx="60" cy="52" rx="26" ry="22" fill="#FFB74D" ${S}/>
+          <!-- Stripes -->
+          <path d="M60 30 V40 M52 32 L54 38 M68 32 L66 38" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+          <path d="M35 50 H42 M36 56 H42 M85 50 H78 M84 56 H78" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Face -->
+          <ellipse cx="60" cy="60" rx="10" ry="7" fill="#FFF8E1"/>
+          <circle cx="50" cy="49" r="3" fill="#5D4037"/>
+          <circle cx="70" cy="49" r="3" fill="#5D4037"/>
+          <polygon points="56,56 64,56 60,60" fill="#5D4037"/>
           <path d="M56 63 Q60 66 64 63" fill="none" ${S2}/>
-          <circle cx="49" cy="96" r="5.5" fill="#FCE8D8" ${S2}/>
-          <circle cx="71" cy="96" r="5.5" fill="#FCE8D8" ${S2}/>
+          <!-- Paws -->
+          <circle cx="49" cy="96" r="5.5" fill="#FFE0B2" ${S2}/>
+          <circle cx="71" cy="96" r="5.5" fill="#FFE0B2" ${S2}/>
         </svg>`,
 
       bear: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="102" rx="26" ry="4" ${SH}/>
-          <ellipse cx="60" cy="84" rx="24" ry="18" fill="url(#g-brown)" ${S}/>
-          <ellipse cx="60" cy="84" rx="12" ry="10" fill="url(#g-caramel)" opacity="0.85"/>
-          <circle cx="38" cy="34" r="10" fill="url(#g-brown)" ${S}/>
-          <circle cx="82" cy="34" r="10" fill="url(#g-brown)" ${S}/>
-          <circle cx="38" cy="34" r="5" fill="url(#g-caramel)"/>
-          <circle cx="82" cy="34" r="5" fill="url(#g-caramel)"/>
-          <circle cx="60" cy="52" r="24" fill="url(#g-brown)" ${S}/>
-          <ellipse cx="60" cy="59" rx="10" ry="8" fill="#F5E6D3"/>
-          <ellipse cx="60" cy="56" rx="4" ry="2.8" fill="#4E372A"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="84" rx="24" ry="18" fill="#A1887F" ${S}/>
+          <ellipse cx="60" cy="84" rx="12" ry="10" fill="#D7CCC8"/>
+          <!-- Ears -->
+          <circle cx="38" cy="34" r="10" fill="#A1887F" ${S}/>
+          <circle cx="82" cy="34" r="10" fill="#A1887F" ${S}/>
+          <circle cx="38" cy="34" r="5" fill="#D7CCC8"/>
+          <circle cx="82" cy="34" r="5" fill="#D7CCC8"/>
+          <!-- Head -->
+          <circle cx="60" cy="52" r="24" fill="#A1887F" ${S}/>
+          <!-- Snout -->
+          <ellipse cx="60" cy="59" rx="10" ry="8" fill="#EFEBE9"/>
+          <ellipse cx="60" cy="56" rx="4" ry="3" fill="#5D4037"/>
           <path d="M56 62 Q60 65 64 62" fill="none" ${S2}/>
-          ${eye(50, 48, 3.1)} ${eye(70, 48, 3.1)}
-          ${blush(42, 55, 4.2)} ${blush(78, 55, 4.2)}
-          <circle cx="47" cy="96" r="6" fill="#8C6B4E" ${S2}/>
-          <circle cx="73" cy="96" r="6" fill="#8C6B4E" ${S2}/>
-          <path d="M60 76 V92" ${ST}/>
+          <!-- Eyes -->
+          <circle cx="50" cy="48" r="3" fill="#5D4037"/>
+          <circle cx="70" cy="48" r="3" fill="#5D4037"/>
+          <!-- Paws -->
+          <circle cx="47" cy="96" r="6" fill="#8D6E63" ${S2}/>
+          <circle cx="73" cy="96" r="6" fill="#8D6E63" ${S2}/>
         </svg>`,
 
       butterfly: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
+          <!-- Antennae -->
           <path d="M55 40 Q48 26 42 26 M65 40 Q72 26 78 26" fill="none" ${S2}/>
-          <circle cx="42" cy="26" r="2.4" fill="#5A4031"/>
-          <circle cx="78" cy="26" r="2.4" fill="#5A4031"/>
-          <ellipse cx="36" cy="50" rx="22" ry="18" transform="rotate(-20 36 50)" fill="url(#g-pink)" ${S}/>
-          <ellipse cx="84" cy="50" rx="22" ry="18" transform="rotate(20 84 50)" fill="url(#g-pink)" ${S}/>
-          <ellipse cx="40" cy="76" rx="16" ry="14" transform="rotate(20 40 76)" fill="url(#g-yellow)" ${S}/>
-          <ellipse cx="80" cy="76" rx="16" ry="14" transform="rotate(-20 80 76)" fill="url(#g-yellow)" ${S}/>
-          <circle cx="34" cy="48" r="6" fill="#FFF7F5" opacity="0.8"/>
-          <circle cx="86" cy="48" r="6" fill="#FFF7F5" opacity="0.8"/>
-          <ellipse cx="60" cy="64" rx="8" ry="22" fill="url(#g-caramel)" ${S}/>
-          ${eye(57, 50, 2.1)} ${eye(63, 50, 2.1)}
+          <circle cx="42" cy="26" r="2.5" fill="#5D4037"/>
+          <circle cx="78" cy="26" r="2.5" fill="#5D4037"/>
+          <!-- Wings -->
+          <ellipse cx="36" cy="50" rx="22" ry="18" transform="rotate(-20 36 50)" fill="#F48FB1" ${S}/>
+          <ellipse cx="84" cy="50" rx="22" ry="18" transform="rotate(20 84 50)" fill="#F48FB1" ${S}/>
+          <ellipse cx="40" cy="76" rx="16" ry="14" transform="rotate(20 40 76)" fill="#FFF59D" ${S}/>
+          <ellipse cx="80" cy="76" rx="16" ry="14" transform="rotate(-20 80 76)" fill="#FFF59D" ${S}/>
+          <!-- Wing dots -->
+          <circle cx="34" cy="48" r="6" fill="#FCE4EC"/>
+          <circle cx="86" cy="48" r="6" fill="#FCE4EC"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="64" rx="8" ry="22" fill="#FFE082" ${S}/>
+          <!-- Cute face -->
+          <circle cx="57" cy="50" r="2" fill="#5D4037"/>
+          <circle cx="63" cy="50" r="2" fill="#5D4037"/>
           <path d="M57 55 Q60 58 63 55" fill="none" ${S2}/>
         </svg>`,
 
       fish: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="56" cy="90" rx="30" ry="4" ${SH}/>
-          <path d="M84 60 L106 42 L102 60 L106 78 Z" fill="url(#g-blue)" ${S}/>
-          <path d="M48 40 Q60 24 72 40" fill="url(#g-blue)" ${S}/>
-          <ellipse cx="54" cy="60" rx="34" ry="22" fill="url(#g-blue)" ${S}/>
-          <path d="M62 40 Q56 60 62 80" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round" opacity="0.78"/>
-          <path d="M36 46 Q52 40 68 46" fill="none" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-          ${eye(36, 56, 3.2)}
+          <!-- Tail -->
+          <path d="M84 60 L106 42 L102 60 L106 78 Z" fill="#4FC3F7" ${S}/>
+          <!-- Top fin -->
+          <path d="M48 40 Q60 24 72 40" fill="#81D4FA" ${S}/>
+          <!-- Body -->
+          <ellipse cx="54" cy="60" rx="34" ry="22" fill="#81D4FA" ${S}/>
+          <!-- Stripe -->
+          <path d="M62 40 Q56 60 62 80" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+          <!-- Cute face -->
+          <circle cx="36" cy="56" r="3.2" fill="#5D4037"/>
           <path d="M22 62 Q28 66 34 62" fill="none" ${S2}/>
-          ${blush(42, 64, 4.2)}
+          <ellipse cx="42" cy="64" rx="4" ry="2" fill="#FFAB91" opacity="0.7"/>
         </svg>`,
 
       crocodile: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="88" rx="36" ry="4" ${SH}/>
-          <path d="M82 66 Q104 66 108 56 Q102 78 82 78 Z" fill="url(#g-sage)" ${S}/>
-          <circle cx="62" cy="50" r="5" fill="#82A37E" ${S2}/>
-          <circle cx="74" cy="52" r="5" fill="#82A37E" ${S2}/>
-          <path d="M18 66 Q18 54 36 54 H48 Q52 44 62 48 L84 56 Q90 68 82 78 H28 Q18 78 18 66 Z" fill="url(#g-sage)" ${S}/>
-          <path d="M24 72 H82" stroke="#E5F0E3" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="48" cy="48" r="6" fill="url(#g-cream)" ${S2}/>
-          ${eye(47, 48, 2.5)}
-          ${blush(38, 60, 3.8)}
+          <!-- Tail -->
+          <path d="M82 66 Q104 66 108 56 Q102 78 82 78 Z" fill="#81C784" ${S}/>
+          <!-- Back bumps -->
+          <circle cx="62" cy="50" r="5" fill="#66BB6A" ${S2}/>
+          <circle cx="74" cy="52" r="5" fill="#66BB6A" ${S2}/>
+          <!-- Body & snout -->
+          <path d="M18 66 Q18 54 36 54 H48 Q52 44 62 48 L84 56 Q90 68 82 78 H28 Q18 78 18 66 Z" fill="#81C784" ${S}/>
+          <!-- Belly -->
+          <path d="M24 72 H82" stroke="#C8E6C9" stroke-width="4" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="48" cy="48" r="6" fill="#FFFFFF" ${S2}/>
+          <circle cx="47" cy="48" r="2.5" fill="#5D4037"/>
+          <!-- Smile -->
           <path d="M20 66 Q30 70 40 66" fill="none" ${S2}/>
-          <rect x="44" y="76" width="10" height="8" rx="3" fill="#82A37E" ${S2}/>
-          <rect x="68" y="76" width="10" height="8" rx="3" fill="#82A37E" ${S2}/>
+          <!-- Feet -->
+          <rect x="44" y="76" width="10" height="8" rx="3" fill="#66BB6A" ${S2}/>
+          <rect x="68" y="76" width="10" height="8" rx="3" fill="#66BB6A" ${S2}/>
         </svg>`,
 
       snake: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="96" rx="34" ry="4" ${SH}/>
-          <path d="M36 86 C20 86 20 66 44 66 H78 C98 66 98 86 76 86 H46" fill="none" stroke="#5A4031" stroke-width="18" stroke-linecap="round"/>
-          <path d="M36 86 C20 86 20 66 44 66 H78 C98 66 98 86 76 86 H46" fill="none" stroke="url(#g-olive)" stroke-width="12.5" stroke-linecap="round"/>
-          <path d="M44 66 C44 48 56 42 66 42" fill="none" stroke="#5A4031" stroke-width="18" stroke-linecap="round"/>
-          <path d="M44 66 C44 48 56 42 66 42" fill="none" stroke="url(#g-olive)" stroke-width="12.5" stroke-linecap="round"/>
-          <ellipse cx="70" cy="42" rx="15" ry="12" fill="url(#g-olive)" ${S}/>
-          <path d="M85 44 H93 M93 44 L96 41 M93 44 L96 47" stroke="#D96B52" stroke-width="2" stroke-linecap="round"/>
-          ${eye(73, 39, 2.8)}
-          ${blush(76, 46, 3.6)}
+          <!-- Coiled body -->
+          <path d="M36 86 C20 86 20 66 44 66 H78 C98 66 98 86 76 86 H46" fill="none" stroke="#5D4037" stroke-width="18" stroke-linecap="round"/>
+          <path d="M36 86 C20 86 20 66 44 66 H78 C98 66 98 86 76 86 H46" fill="none" stroke="#AED581" stroke-width="12" stroke-linecap="round"/>
+          <!-- Neck & head -->
+          <path d="M44 66 C44 48 56 42 66 42" fill="none" stroke="#5D4037" stroke-width="18" stroke-linecap="round"/>
+          <path d="M44 66 C44 48 56 42 66 42" fill="none" stroke="#AED581" stroke-width="12" stroke-linecap="round"/>
+          <ellipse cx="70" cy="42" rx="15" ry="12" fill="#AED581" ${S}/>
+          <!-- Tongue -->
+          <path d="M85 44 H93 M93 44 L96 41 M93 44 L96 47" stroke="#EF5350" stroke-width="2" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="73" cy="39" r="2.8" fill="#5D4037"/>
+          <ellipse cx="76" cy="45" rx="3" ry="1.8" fill="#FFAB91" opacity="0.7"/>
         </svg>`,
 
       shark: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="58" cy="88" rx="32" ry="4" ${SH}/>
-          <path d="M84 62 L106 42 L98 62 L106 78 Z" fill="url(#g-gray)" ${S}/>
-          <path d="M52 42 Q58 20 70 42 Z" fill="url(#g-gray)" ${S}/>
-          <ellipse cx="54" cy="62" rx="36" ry="20" fill="url(#g-gray)" ${S}/>
-          <path d="M20 66 Q54 82 86 66 Q54 74 20 66 Z" fill="url(#g-cream)"/>
-          <path d="M50 68 L44 82 L60 72 Z" fill="#A39C94" ${S2}/>
-          ${eye(34, 58, 3.0)}
-          ${blush(40, 64, 3.8)}
+          <!-- Tail -->
+          <path d="M84 62 L106 42 L98 62 L106 78 Z" fill="#90A4AE" ${S}/>
+          <!-- Dorsal fin -->
+          <path d="M52 42 Q58 20 70 42 Z" fill="#90A4AE" ${S}/>
+          <!-- Body -->
+          <ellipse cx="54" cy="62" rx="36" ry="20" fill="#B0BEC5" ${S}/>
+          <!-- White belly -->
+          <path d="M20 66 Q54 82 86 66 Q54 74 20 66 Z" fill="#FFFFFF"/>
+          <!-- Side fin -->
+          <path d="M50 68 L44 82 L60 72 Z" fill="#90A4AE" ${S2}/>
+          <!-- Cute friendly face -->
+          <circle cx="34" cy="58" r="3" fill="#5D4037"/>
           <path d="M22 66 Q30 70 38 66" fill="none" ${S2}/>
         </svg>`,
 
       dolphin: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="58" cy="88" rx="32" ry="4" ${SH}/>
-          <path d="M84 68 L104 58 L98 70 L104 82 Z" fill="url(#g-blue)" ${S}/>
-          <path d="M56 44 Q62 28 70 46 Z" fill="url(#g-blue)" ${S}/>
-          <path d="M18 64 Q18 58 28 56 Q34 40 60 44 Q82 48 88 68 Q70 76 46 72 Q28 70 18 64 Z" fill="url(#g-blue)" ${S}/>
-          <path d="M26 66 Q50 74 74 68" stroke="#EAF3F7" stroke-width="4.5" stroke-linecap="round"/>
-          ${eye(38, 56, 2.8)}
-          ${blush(44, 62, 3.5)}
+          <!-- Tail -->
+          <path d="M84 68 L104 58 L98 70 L104 82 Z" fill="#64B5F6" ${S}/>
+          <!-- Dorsal fin -->
+          <path d="M56 44 Q62 28 70 46 Z" fill="#64B5F6" ${S}/>
+          <!-- Body -->
+          <path d="M18 64 Q18 58 28 56 Q34 40 60 44 Q82 48 88 68 Q70 76 46 72 Q28 70 18 64 Z" fill="#90CAF9" ${S}/>
+          <!-- Belly -->
+          <path d="M26 66 Q50 74 74 68" stroke="#E3F2FD" stroke-width="5" stroke-linecap="round"/>
+          <!-- Cute face -->
+          <circle cx="38" cy="56" r="2.8" fill="#5D4037"/>
           <path d="M20 64 Q26 67 32 64" fill="none" ${S2}/>
         </svg>`,
 
       caterpillar: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="88" rx="38" ry="4" ${SH}/>
-          <circle cx="92" cy="70" r="11" fill="url(#g-sage)" ${S}/>
-          <circle cx="76" cy="64" r="12" fill="url(#g-olive)" ${S}/>
-          <circle cx="60" cy="70" r="12" fill="url(#g-sage)" ${S}/>
-          <circle cx="44" cy="64" r="12" fill="url(#g-olive)" ${S}/>
-          <circle cx="30" cy="56" r="15" fill="url(#g-peach)" ${S}/>
+          <!-- Body segments -->
+          <circle cx="92" cy="70" r="11" fill="#A5D6A7" ${S}/>
+          <circle cx="76" cy="64" r="12" fill="#C5E1A5" ${S}/>
+          <circle cx="60" cy="70" r="12" fill="#A5D6A7" ${S}/>
+          <circle cx="44" cy="64" r="12" fill="#C5E1A5" ${S}/>
+          <!-- Head -->
+          <circle cx="30" cy="56" r="15" fill="#FFAB91" ${S}/>
+          <!-- Antennae -->
           <path d="M24 42 Q20 32 16 32 M32 41 Q34 32 38 32" fill="none" ${S2}/>
-          <circle cx="16" cy="32" r="2.4" fill="#5A4031"/>
-          <circle cx="38" cy="32" r="2.4" fill="#5A4031"/>
-          ${eye(25, 54, 2.5)} ${eye(34, 54, 2.5)}
-          ${blush(21, 59, 3)} ${blush(38, 59, 3)}
+          <circle cx="16" cy="32" r="2.5" fill="#5D4037"/>
+          <circle cx="38" cy="32" r="2.5" fill="#5D4037"/>
+          <!-- Cute face -->
+          <circle cx="25" cy="54" r="2.5" fill="#5D4037"/>
+          <circle cx="34" cy="54" r="2.5" fill="#5D4037"/>
           <path d="M26 61 Q30 64 33 61" fill="none" ${S2}/>
         </svg>`,
 
@@ -938,51 +1031,65 @@
       pencil: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(35 60 60)">
-            <rect x="52" y="18" width="16" height="10" rx="3" fill="url(#g-pink)" ${S}/>
-            <rect x="52" y="28" width="16" height="7" fill="url(#g-metal)" ${S}/>
-            <rect x="52" y="35" width="16" height="48" fill="url(#g-yellow)" ${S}/>
-            <path d="M57 35 V83 M63 35 V83" stroke="#C99E42" stroke-width="1.4" opacity="0.7"/>
-            <polygon points="52,83 68,83 60,102" fill="url(#g-caramel)" ${S}/>
-            <polygon points="57,95 63,95 60,102" fill="#4E372A"/>
+            <!-- Eraser -->
+            <rect x="52" y="18" width="16" height="10" rx="3" fill="#F48FB1" ${S}/>
+            <!-- Ferrule -->
+            <rect x="52" y="28" width="16" height="7" fill="#CFD8DC" ${S}/>
+            <!-- Body -->
+            <rect x="52" y="35" width="16" height="48" fill="#FFD54F" ${S}/>
+            <path d="M57 35 V83 M63 35 V83" stroke="#FFA000" stroke-width="1.5"/>
+            <!-- Wood tip -->
+            <polygon points="52,83 68,83 60,102" fill="#FFE0B2" ${S}/>
+            <!-- Lead -->
+            <polygon points="57,95 63,95 60,102" fill="#5D4037"/>
           </g>
         </svg>`,
 
       crayon: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(35 60 60)">
-            <rect x="50" y="24" width="20" height="58" rx="3" fill="url(#g-red)" ${S}/>
-            <rect x="50" y="36" width="20" height="34" fill="#F7DBD7" ${S2}/>
-            <path d="M50 42 H70 M50 64 H70" stroke="#B0554B" stroke-width="2.8"/>
-            <ellipse cx="60" cy="53" rx="4" ry="7" fill="url(#g-red)"/>
-            <polygon points="50,82 70,82 63,100 57,100" fill="url(#g-red)" ${S}/>
+            <!-- Body -->
+            <rect x="50" y="24" width="20" height="58" rx="3" fill="#EF5350" ${S}/>
+            <!-- Paper wrapper -->
+            <rect x="50" y="36" width="20" height="34" fill="#FFCDD2" ${S2}/>
+            <path d="M50 42 H70 M50 64 H70" stroke="#C62828" stroke-width="3"/>
+            <ellipse cx="60" cy="53" rx="4" ry="7" fill="#EF5350"/>
+            <!-- Tip -->
+            <polygon points="50,82 70,82 63,100 57,100" fill="#EF5350" ${S}/>
           </g>
         </svg>`,
 
       glue_stick: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <ellipse cx="60" cy="100" rx="20" ry="3.5" ${SH}/>
-          <rect x="44" y="84" width="32" height="12" rx="3" fill="url(#g-yellow)" ${S}/>
-          <rect x="44" y="42" width="32" height="42" fill="url(#g-blue)" ${S}/>
-          <rect x="44" y="54" width="32" height="18" fill="url(#g-cream)" opacity="0.9"/>
+          <!-- Bottom twist -->
+          <rect x="44" y="84" width="32" height="12" rx="3" fill="#FFCA28" ${S}/>
+          <!-- Main tube -->
+          <rect x="44" y="42" width="32" height="42" fill="#4FC3F7" ${S}/>
+          <rect x="44" y="54" width="32" height="18" fill="#FFFFFF" opacity="0.85"/>
           <rect x="44" y="42" width="32" height="42" fill="none" ${S}/>
-          <path d="M48 42 V28 Q60 22 72 28 V42 Z" fill="url(#g-cream)" ${S}/>
+          <!-- Glue tip -->
+          <path d="M48 42 V28 Q60 22 72 28 V42 Z" fill="#FFFDE7" ${S}/>
         </svg>`,
 
       scissors: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
-          <path d="M60 62 L38 22 Q46 20 54 34 L66 58 Z" fill="url(#g-metal)" ${S}/>
-          <path d="M60 62 L82 22 Q74 20 66 34 L54 58 Z" fill="url(#g-gray)" ${S}/>
-          <circle cx="60" cy="58" r="3.8" fill="#7D756D" ${S2}/>
-          <circle cx="44" cy="82" r="14" fill="none" stroke="#5A4031" stroke-width="10"/>
-          <circle cx="44" cy="82" r="14" fill="none" stroke="url(#g-coral)" stroke-width="5"/>
-          <circle cx="76" cy="82" r="14" fill="none" stroke="#5A4031" stroke-width="10"/>
-          <circle cx="76" cy="82" r="14" fill="none" stroke="url(#g-coral)" stroke-width="5"/>
+          <!-- Blades -->
+          <path d="M60 62 L38 22 Q46 20 54 34 L66 58 Z" fill="#ECEFF1" ${S}/>
+          <path d="M60 62 L82 22 Q74 20 66 34 L54 58 Z" fill="#CFD8DC" ${S}/>
+          <!-- Pivot screw -->
+          <circle cx="60" cy="58" r="4" fill="#78909C" ${S2}/>
+          <!-- Handles -->
+          <circle cx="44" cy="82" r="14" fill="none" stroke="#5D4037" stroke-width="10"/>
+          <circle cx="44" cy="82" r="14" fill="none" stroke="#FF8A65" stroke-width="5"/>
+          <circle cx="76" cy="82" r="14" fill="none" stroke="#5D4037" stroke-width="10"/>
+          <circle cx="76" cy="82" r="14" fill="none" stroke="#FF8A65" stroke-width="5"/>
         </svg>`,
 
       ruler: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(-30 60 60)">
-            <rect x="14" y="48" width="92" height="24" rx="4" fill="url(#g-yellow)" ${S}/>
+            <rect x="14" y="48" width="92" height="24" rx="4" fill="#FFF59D" ${S}/>
+            <!-- Tick marks (no numbers) -->
             <path d="M26 48 V58 M34 48 V54 M42 48 V58 M50 48 V54 M58 48 V58 M66 48 V54 M74 48 V58 M82 48 V54 M90 48 V58 M98 48 V54" ${S2}/>
           </g>
         </svg>`,
@@ -990,9 +1097,11 @@
       eraser: `
         <svg viewBox="0 0 120 120" class="w-full h-full">
           <g transform="rotate(-18 60 60)">
-            <rect x="24" y="42" width="72" height="36" rx="6" fill="url(#g-cream)" ${S}/>
-            <rect x="44" y="42" width="52" height="36" rx="4" fill="url(#g-blue)" ${S}/>
-            <rect x="44" y="54" width="52" height="12" fill="#5D879E"/>
+            <!-- White rubber -->
+            <rect x="24" y="42" width="72" height="36" rx="6" fill="#FFFFFF" ${S}/>
+            <!-- Classic blue sleeve -->
+            <rect x="44" y="42" width="52" height="36" rx="4" fill="#64B5F6" ${S}/>
+            <rect x="44" y="54" width="52" height="12" fill="#1E88E5"/>
             <rect x="44" y="42" width="52" height="36" rx="4" fill="none" ${S}/>
           </g>
         </svg>`
@@ -1001,15 +1110,456 @@
     /*************************************************************************
      * 3. SHOPS & 37 ITEMS DATA
      *************************************************************************/
-// ... existing code ...
-      const colors = ['#E8967B', '#D96B52', '#9BC0D4', '#9EBD9B', '#F2D48B', '#F0A79E', '#C5B4D4'];
+    const SHOPS = {
+      clothing: {
+        id: 'clothing',
+        code: '1111',
+        name: '衣物店',
+        badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
+        icon: '👕',
+        items: [
+          { id: 'long_sleeve', name: '長袖衫', mw: '件', svg: 'long_sleeve', price: 2 },
+          { id: 'short_sleeve', name: '短袖衫', mw: '件', svg: 'short_sleeve', price: 2 },
+          { id: 'jacket', name: '外套', mw: '件', svg: 'jacket', price: 3 },
+          { id: 'long_pants', name: '長褲', mw: '條', svg: 'long_pants', price: 2 },
+          { id: 'shorts', name: '短褲', mw: '條', svg: 'shorts', price: 2 },
+          { id: 'long_skirt', name: '長裙', mw: '條', svg: 'long_skirt', price: 2 },
+          { id: 'short_skirt', name: '短裙', mw: '條', svg: 'short_skirt', price: 2 },
+          { id: 'towel', name: '毛巾', mw: '條', svg: 'towel', price: 1 },
+          { id: 'shoes', name: '鞋', dualUnit: true, units: ['對', '隻'], svgPair: 'shoe_pair', svgSingle: 'shoe_single', price: 2 },
+          { id: 'socks', name: '襪', dualUnit: true, units: ['對', '隻'], svgPair: 'sock_pair', svgSingle: 'sock_single', price: 1 }
+        ]
+      },
+      tableware: {
+        id: 'tableware',
+        code: '2222',
+        name: '餐具店',
+        badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+        icon: '🍽️',
+        items: [
+          { id: 'fork', name: '叉', mw: '隻', svg: 'fork', price: 1 },
+          { id: 'spoon', name: '匙羹', mw: '隻', svg: 'spoon', price: 1 },
+          { id: 'plate', name: '碟', mw: '隻', svg: 'plate', price: 2 },
+          { id: 'bowl', name: '碗', mw: '隻', svg: 'bowl', price: 2 },
+          { id: 'cup', name: '杯', mw: '隻', svg: 'cup', price: 2 },
+          { id: 'knife', name: '刀', mw: '把', svg: 'knife', price: 1 },
+          { id: 'chopsticks', name: '筷子', mw: '對', svg: 'chopsticks', price: 1 }
+        ]
+      },
+      toys: {
+        id: 'toys',
+        code: '3333',
+        name: '玩具公仔店',
+        badgeBg: 'bg-pink-100 text-pink-800 border-pink-200',
+        icon: '🧸',
+        items: [
+          { id: 'cat', name: '貓仔', mw: '隻', svg: 'cat', price: 2 },
+          { id: 'dog', name: '狗仔', mw: '隻', svg: 'dog', price: 2 },
+          { id: 'rabbit', name: '兔仔', mw: '隻', svg: 'rabbit', price: 2 },
+          { id: 'elephant', name: '大象', mw: '隻', svg: 'elephant', price: 2 },
+          { id: 'lion', name: '獅子', mw: '隻', svg: 'lion', price: 2 },
+          { id: 'tiger', name: '老虎', mw: '隻', svg: 'tiger', price: 2 },
+          { id: 'bear', name: '熊啤啤', mw: '隻', svg: 'bear', price: 2 },
+          { id: 'butterfly', name: '蝴蝶', mw: '隻', svg: 'butterfly', price: 1 },
+          { id: 'fish', name: '魚', mw: '條', svg: 'fish', price: 1 },
+          { id: 'crocodile', name: '鱷魚', mw: '條', svg: 'crocodile', price: 2 },
+          { id: 'snake', name: '蛇', mw: '條', svg: 'snake', price: 1 },
+          { id: 'shark', name: '鯊魚', mw: '條', svg: 'shark', price: 2 },
+          { id: 'dolphin', name: '海豚', mw: '條', svg: 'dolphin', price: 2 },
+          { id: 'caterpillar', name: '毛毛蟲', mw: '條', svg: 'caterpillar', price: 1 }
+        ]
+      },
+      stationery: {
+        id: 'stationery',
+        code: '4444',
+        name: '文具店',
+        badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        icon: '✏️',
+        items: [
+          { id: 'pencil', name: '鉛筆', mw: '支', svg: 'pencil', price: 1 },
+          { id: 'crayon', name: '顏色筆', mw: '支', svg: 'crayon', price: 1 },
+          { id: 'glue_stick', name: '漿糊筆', mw: '支', svg: 'glue_stick', price: 2 },
+          { id: 'scissors', name: '鉸剪', mw: '把', svg: 'scissors', price: 2 },
+          { id: 'ruler', name: '間尺', mw: '把', svg: 'ruler', price: 1 },
+          { id: 'eraser', name: '擦膠', mw: '嚿', svg: 'eraser', price: 1 }
+        ]
+      }
+    };
+
+    const CODE_TO_SHOP = {
+      '1111': 'clothing',
+      '2222': 'tableware',
+      '3333': 'toys',
+      '4444': 'stationery'
+    };
+
+    function getItemById(itemId) {
+      for (const shop of Object.values(SHOPS)) {
+        const found = shop.items.find(i => i.id === itemId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function getItemSvgKey(item, unit) {
+      if (item.dualUnit) {
+        return unit === '隻' ? item.svgSingle : item.svgPair;
+      }
+      return item.svg;
+    }
+
+    /*************************************************************************
+     * 4. APPLICATION STATE
+     *************************************************************************/
+    const state = {
+      screen: 'login', // 'login' | 'shop' | 'cart' | 'payment' | 'success'
+      codeInput: '',
+      codeError: false,
+      showHintModal: false,
+      showExitModal: false,
+      currentShopId: null,
+      showMeasureWord: true,
+      selectedUnits: { shoes: '對', socks: '對' },
+      cart: {}, // { [cartKey]: { itemId, unit, qty } }
+      countedOrder: {}, // { [cartKey]: number[] } indices tapped in order
+      paymentMethod: 'card', // 'card' | 'coin'
+      isCardTapping: false,
+      totalCoinsNeeded: 4,
+      coinsPaid: [], // indices of coins already dropped
+      lastPurchased: [] // snapshot for success screen
+    };
+
+    const MAX_QTY = 5;
+
+    function getCartKey(itemId, unit) {
+      return `${itemId}__${unit}`;
+    }
+
+    function getCartEntries() {
+      return Object.entries(state.cart)
+        .filter(([, entry]) => entry.qty > 0)
+        .map(([key, entry]) => ({ key, ...entry, item: getItemById(entry.itemId) }));
+    }
+
+    function getTotalCount() {
+      return getCartEntries().reduce((sum, e) => sum + e.qty, 0);
+    }
+
+    function getTotalPrice() {
+      return getCartEntries().reduce((sum, e) => sum + e.qty * (e.item?.price || 1), 0);
+    }
+
+    /*************************************************************************
+     * 5. CONFETTI ANIMATION (Success Screen)
+     *************************************************************************/
+    let confettiAnimId = null;
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FF9F43', '#FF6B6B', '#48DBFB', '#1DD1A1', '#FECA57', '#FF9FF3', '#54A0FF'];
       const pieces = Array.from({ length: 85 }, () => ({
-// ... existing code ...
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.2 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.16
+      }));
+
+      let frames = 0;
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frames++;
+        let alive = false;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y < canvas.height + 30) alive = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (alive && frames < 260) {
+          confettiAnimId = requestAnimationFrame(loop);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      loop();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /*************************************************************************
+     * 6. STATE ACTIONS
+     *************************************************************************/
+    function handleCodeDigit(d) {
+      if (state.codeInput.length >= 4) return;
+      playKeypad();
+      state.codeInput += d;
+      state.codeError = false;
+      render();
+      if (state.codeInput.length === 4) {
+        setTimeout(checkCode, 140);
+      }
+    }
+
+    function handleCodeBackspace() {
+      if (!state.codeInput.length) return;
+      playKeypad();
+      state.codeInput = state.codeInput.slice(0, -1);
+      state.codeError = false;
+      render();
+    }
+
+    function handleCodeClear() {
+      playKeypad();
+      state.codeInput = '';
+      state.codeError = false;
+      render();
+    }
+
+    function checkCode() {
+      const shopId = CODE_TO_SHOP[state.codeInput];
+      if (shopId) {
+        playSuccessFanfare();
+        enterShop(shopId);
+      } else {
+        playError();
+        state.codeError = true;
+        render();
+        setTimeout(() => {
+          state.codeInput = '';
+          render();
+        }, 650);
+      }
+    }
+
+    function enterShop(shopId) {
+      state.currentShopId = shopId;
+      state.screen = 'shop';
+      state.codeInput = '';
+      state.codeError = false;
+      state.showHintModal = false;
+      state.cart = {};
+      state.countedOrder = {};
+      state.selectedUnits = { shoes: '對', socks: '對' };
+      stopConfetti();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function requestExitShop() {
+      playPop(false);
+      if (getTotalCount() > 0) {
+        state.showExitModal = true;
+        render();
+      } else {
+        confirmExitShop();
+      }
+    }
+
+    function confirmExitShop() {
+      state.showExitModal = false;
+      state.screen = 'login';
+      state.currentShopId = null;
+      state.cart = {};
+      state.countedOrder = {};
+      state.codeInput = '';
+      state.codeError = false;
+      stopConfetti();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function toggleMeasureWord() {
+      playPop(true);
+      state.showMeasureWord = !state.showMeasureWord;
+      render();
+    }
+
+    function setItemUnit(itemId, unit) {
+      playPop(true);
+      state.selectedUnits[itemId] = unit;
+      render();
+    }
+
+    function updateQty(itemId, unit, delta) {
+      const key = getCartKey(itemId, unit);
+      const current = state.cart[key]?.qty || 0;
+      const next = Math.max(0, Math.min(MAX_QTY, current + delta));
+      if (next === current) return;
+
+      playPop(delta > 0);
+      if (next === 0) {
+        delete state.cart[key];
+        delete state.countedOrder[key];
+      } else {
+        state.cart[key] = { itemId, unit, qty: next };
+        // Trim any counted index >= next
+        if (state.countedOrder[key]) {
+          state.countedOrder[key] = state.countedOrder[key].filter(idx => idx < next);
+        }
+      }
+      render();
+    }
+
+    function goToCart() {
+      if (getTotalCount() === 0) return;
+      playPop(true);
+      state.screen = 'cart';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function backToShop() {
+      playPop(false);
+      state.screen = 'shop';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function toggleCountItem(cartKey, index, mw, name) {
+      if (!state.countedOrder[cartKey]) state.countedOrder[cartKey] = [];
+      const arr = state.countedOrder[cartKey];
+      const existingPos = arr.indexOf(index);
+      if (existingPos !== -1) {
+        arr.splice(existingPos, 1);
+        playPop(false);
+      } else {
+        arr.push(index);
+        const countNum = arr.length;
+        playChime(countNum);
+        if (state.showMeasureWord) {
+          speakHK(`${CANTONESE_NUMS[countNum] || countNum}${mw}`);
+        } else {
+          speakHK(`${CANTONESE_NUMS[countNum] || countNum}`);
+        }
+      }
+      render();
+    }
+
+    function resetCountRow(cartKey) {
+      playPop(false);
+      state.countedOrder[cartKey] = [];
+      render();
+    }
+
+    function goToPayment() {
+      if (getTotalCount() === 0) return;
+      playPop(true);
+      state.screen = 'payment';
+      state.paymentMethod = 'card';
+      state.isCardTapping = false;
+      const total = getTotalCount();
+      state.totalCoinsNeeded = Math.max(3, Math.min(5, total));
+      state.coinsPaid = [];
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function selectPaymentMethod(method) {
+      if (state.isCardTapping) return;
+      playPop(true);
+      state.paymentMethod = method;
+      state.coinsPaid = [];
+      render();
+    }
+
+    function triggerCardTap() {
+      if (state.isCardTapping) return;
+      state.isCardTapping = true;
+      render();
+      setTimeout(() => {
+        playOctopusDood();
+      }, 360);
+      setTimeout(() => {
+        completePayment();
+      }, 950);
+    }
+
+    function tapCoin(idx) {
+      if (state.coinsPaid.includes(idx)) return;
+      playCoinClink();
+      state.coinsPaid.push(idx);
+      render();
+      if (state.coinsPaid.length >= state.totalCoinsNeeded) {
+        setTimeout(() => {
+          completePayment();
+        }, 480);
+      }
+    }
+
+    function completePayment() {
+      state.lastPurchased = getCartEntries().map(e => ({
+        name: e.item.name,
+        mw: e.unit,
+        qty: e.qty,
+        svgKey: getItemSvgKey(e.item, e.unit)
+      }));
+      state.cart = {};
+      state.countedOrder = {};
+      state.isCardTapping = false;
+      state.screen = 'success';
+      playSuccessFanfare();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+      setTimeout(startConfetti, 80);
+    }
+
+    function shopAgainHere() {
+      playPop(true);
+      stopConfetti();
+      state.cart = {};
+      state.countedOrder = {};
+      state.screen = 'shop';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    /*************************************************************************
+     * 7. RENDER HELPERS & SCREENS
+     *************************************************************************/
+    function renderMeasureWordToggle() {
+      return `
+        <button onclick="toggleMeasureWord()" class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border-2 border-[#EFE5DC] shadow-sm min-h-[48px]">
+          <span class="text-sm sm:text-base font-bold text-[#5D4037] whitespace-nowrap">顯示量詞</span>
+          <div class="toggle-track ${state.showMeasureWord ? 'on' : ''}">
+            <div class="toggle-thumb"></div>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderLoginScreen() {
       const digits = [0, 1, 2, 3].map(i => {
         const ch = state.codeInput[i] || '';
         return `
-          <div class="w-14 h-16 sm:w-16 sm:h-18 rounded-2xl bg-[#FFFEFA] border-[3px] ${ch ? 'border-[#D96B52] bg-[#FCF2EE]' : 'border-[#E3D6C8]'} flex items-center justify-center text-3xl sm:text-4xl font-black text-[#5A4031] shadow-inner">
-            ${ch ? ch : '<span class="w-2.5 h-2.5 rounded-full bg-[#DFD2C3]"></span>'}
+          <div class="w-14 h-16 sm:w-16 sm:h-18 rounded-2xl bg-white border-[3px] ${ch ? 'border-[#FF9F43] bg-[#FFF8EE]' : 'border-[#E6D8CC]'} flex items-center justify-center text-3xl sm:text-4xl font-black text-[#5D4037] shadow-inner">
+            ${ch ? ch : '<span class="w-2.5 h-2.5 rounded-full bg-[#E6D8CC]"></span>'}
           </div>
         `;
       }).join('');
@@ -1020,32 +1570,85 @@
         <div class="relative flex-1 flex flex-col items-center justify-center px-4 py-6" style="padding-top: max(20px, var(--safe-top)); padding-bottom: max(20px, var(--safe-bottom));">
           <!-- Discreet therapist hint button -->
           <button onclick="state.showHintModal = true; playPop(true); render();"
-            class="absolute top-3 right-3 sm:top-5 sm:right-5 bg-[#FFFEFA]/95 hover:bg-white text-[#856857] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border-2 border-[#E8DDD0] shadow-sm min-h-[44px] flex items-center gap-1.5"
+            class="absolute top-3 right-3 sm:top-5 sm:right-5 bg-white/90 hover:bg-white text-[#8D6E63] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border-2 border-[#EFE5DC] shadow-sm min-h-[44px] flex items-center gap-1.5"
             style="top: max(12px, var(--safe-top)); right: max(12px, var(--safe-right));">
             <span>🔑</span> 治療師提示 (查看代號)
           </button>
 
           <div class="w-full max-w-md flex flex-col items-center text-center mt-8 sm:mt-4">
-            <!-- Welcome Illustration: Girl Mascot + 3/4 Shopping Cart -->
-            <div class="flex items-end justify-center gap-0 mb-1 animate-float">
-              <div class="w-28 h-30 sm:w-32 sm:h-34 -mr-3 z-10">${SVGS.girl_mascot}</div>
-              <div class="w-32 h-28 sm:w-36 sm:h-32">${SVGS.shopping_cart}</div>
+            <!-- Welcome Illustration -->
+            <div class="w-44 h-36 sm:w-52 sm:h-40 mb-1 animate-float">
+              ${SVGS.welcome_basket}
             </div>
 
-            <h1 class="text-3xl sm:text-4xl font-black text-[#5A4031] tracking-wide mb-1">
+            <h1 class="text-3xl sm:text-4xl font-black text-[#5D4037] tracking-wide mb-1">
               小小量詞購物樂
             </h1>
-            <p class="text-base sm:text-lg font-bold text-[#856857] mb-5">
+            <p class="text-base sm:text-lg font-bold text-[#8D6E63] mb-5">
               請輸入專屬訓練代號進入商店
             </p>
-<!-- ... existing code ... -->
+
+            <!-- 4-digit display -->
+            <div class="flex items-center justify-center gap-3 mb-2 ${state.codeError ? 'animate-shake' : ''}">
+              ${digits}
+            </div>
+
+            <!-- Error message space -->
+            <div class="h-7 mb-3 flex items-center justify-center">
+              ${state.codeError ? `<span class="text-sm sm:text-base font-bold text-[#E53935] bg-red-50 px-3 py-0.5 rounded-full border border-red-200">找不到這個代號，請再試一次喔！</span>` : ''}
+            </div>
+
+            <!-- Big numeric keypad -->
+            <div class="grid grid-cols-3 gap-3 w-full max-w-[300px]">
+              ${keys.map(k => {
+                if (k === 'clear') {
+                  return `<button onclick="handleCodeClear()" class="btn-keypad h-16 rounded-2xl text-lg font-extrabold text-[#8D6E63]">清除</button>`;
+                }
+                if (k === 'back') {
+                  return `<button onclick="handleCodeBackspace()" class="btn-keypad h-16 rounded-2xl text-2xl font-extrabold text-[#8D6E63]" aria-label="刪除">⌫</button>`;
+                }
+                return `<button onclick="handleCodeDigit('${k}')" class="btn-keypad h-16 rounded-2xl text-3xl font-black">${k}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${state.showHintModal ? renderHintModal() : ''}
+        </div>
+      `;
+    }
+
+    function renderHintModal() {
+      return `
+        <div class="modal-backdrop" onclick="state.showHintModal = false; render();">
+          <div class="ira-card w-full max-w-sm p-6 text-left" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-black text-[#5D4037]">🔑 專屬訓練代號</h2>
+              <button onclick="state.showHintModal = false; render();" class="w-10 h-10 rounded-full bg-[#FFF3E6] text-[#5D4037] font-bold text-lg flex items-center justify-center">✕</button>
+            </div>
+            <p class="text-sm text-[#8D6E63] font-medium mb-4">點選以下商店即可直接進入進行測試：</p>
+            <div class="space-y-2.5">
+              ${Object.values(SHOPS).map(shop => `
+                <button onclick="enterShop('${shop.id}')" class="w-full flex items-center justify-between p-3.5 rounded-2xl border-2 border-[#EFE5DC] hover:border-[#FF9F43] hover:bg-[#FFFBF5] transition min-h-[56px]">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">${shop.icon}</span>
+                    <span class="text-lg font-extrabold text-[#5D4037]">${shop.name}</span>
+                  </div>
+                  <span class="px-3 py-1 rounded-xl bg-[#FFF3E6] text-[#E67A19] font-black tracking-widest text-lg border border-[#FFE0B2]">${shop.code}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderExitModal() {
       return `
         <div class="modal-backdrop" onclick="state.showExitModal = false; render();">
           <div class="ira-card w-full max-w-sm p-6 text-center" onclick="event.stopPropagation()">
-            <div class="w-20 h-18 mx-auto mb-2">${SVGS.shopping_cart}</div>
-            <h2 class="text-xl font-black text-[#5A4031] mb-2">確定要離開商店嗎？</h2>
-            <p class="text-sm font-bold text-[#856857] mb-6">購物車入面的貨品將會清空喔！</p>
+            <div class="text-4xl mb-2">🛒</div>
+            <h2 class="text-xl font-black text-[#5D4037] mb-2">確定要離開商店嗎？</h2>
+            <p class="text-sm font-bold text-[#8D6E63] mb-6">購物車入面的貨品將會清空喔！</p>
             <div class="flex gap-3">
               <button onclick="state.showExitModal = false; render();" class="btn-keypad flex-1 py-3.5 rounded-2xl text-base font-extrabold">繼續買</button>
               <button onclick="confirmExitShop()" class="btn-primary flex-1 py-3.5 rounded-2xl text-base font-extrabold">離開商店</button>
@@ -1054,64 +1657,155 @@
         </div>
       `;
     }
-<!-- ... existing code ... -->
+
+    function renderShopScreen() {
+      const shop = SHOPS[state.currentShopId];
+      const totalCount = getTotalCount();
+
+      return `
+        <!-- Sticky Top Bar -->
+        <header class="sticky-header px-3 sm:px-6 pb-3">
+          <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+            <button onclick="requestExitShop()" class="bg-white border-2 border-[#EFE5DC] text-[#5D4037] font-extrabold text-sm sm:text-base px-3.5 py-2 rounded-full shadow-sm min-h-[48px] flex items-center gap-1.5 whitespace-nowrap">
+              <span>←</span> <span class="hidden sm:inline">換商店 / 登出</span><span class="sm:hidden">登出</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <span class="text-2xl sm:text-3xl">${shop.icon}</span>
+              <h1 class="text-xl sm:text-2xl font-black text-[#5D4037] truncate">${shop.name}</h1>
+            </div>
+
+            ${renderMeasureWordToggle()}
+          </div>
+        </header>
+
+        <!-- Product Grid -->
+        <main class="flex-1 px-3 sm:px-6 py-4 sm:py-6">
+          <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            ${shop.items.map(item => renderProductCard(item)).join('')}
+          </div>
+        </main>
+
         <!-- Sticky Bottom Bar -->
         <footer class="sticky-footer px-4 pt-3">
           <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
-              <div class="w-13 h-12 rounded-2xl bg-[#FAF2EA] border-2 border-[#E8DDD0] p-1 flex items-center justify-center">
-                ${SVGS.shopping_cart}
+              <div class="w-12 h-12 rounded-2xl bg-[#FFF3E6] border-2 border-[#FFE0B2] flex items-center justify-center text-2xl">
+                🛒
               </div>
               <div>
-                <div class="text-xs sm:text-sm font-bold text-[#856857]">已選購</div>
-                <div class="text-lg sm:text-xl font-black text-[#5A4031]">${totalCount} 件貨品</div>
+                <div class="text-xs sm:text-sm font-bold text-[#8D6E63]">已選購</div>
+                <div class="text-lg sm:text-xl font-black text-[#5D4037]">${totalCount} 件貨品</div>
               </div>
             </div>
-<!-- ... existing code ... -->
+
+            <button onclick="goToCart()" ${totalCount === 0 ? 'disabled' : ''}
+              class="btn-primary px-6 sm:px-10 py-3.5 rounded-2xl text-lg sm:text-xl font-black min-h-[56px] flex items-center gap-2">
+              <span>去購物車</span>
+              <span class="bg-white/25 px-2.5 py-0.5 rounded-full text-base">${totalCount}</span>
+            </button>
+          </div>
+        </footer>
+
+        ${state.showExitModal ? renderExitModal() : ''}
+      `;
+    }
+
+    function renderProductCard(item) {
+      const unit = item.dualUnit ? state.selectedUnits[item.id] : item.mw;
+      const key = getCartKey(item.id, unit);
+      const qty = state.cart[key]?.qty || 0;
+      const svgKey = getItemSvgKey(item, unit);
+      const phrase = qty > 0 ? formatPhrase(qty, unit, item.name) : `一${unit}${item.name}`;
+      const isMax = qty >= MAX_QTY;
+
+      // For dual-unit items, check if the OTHER unit is also in the cart
+      let otherUnitNote = '';
+      if (item.dualUnit) {
+        const otherUnit = unit === '對' ? '隻' : '對';
+        const otherQty = state.cart[getCartKey(item.id, otherUnit)]?.qty || 0;
+        if (otherQty > 0) {
+          otherUnitNote = `<div class="text-xs font-bold text-[#8D6E63] mt-1">另已選 ${otherQty}${otherUnit}</div>`;
+        }
+      }
+
       return `
-        <div class="ira-card p-3 sm:p-4 flex flex-col items-center relative ${qty > 0 ? 'border-[#D96B52] ring-2 ring-[#F2CFC5]' : ''}">
+        <div class="ira-card p-3 sm:p-4 flex flex-col items-center relative ${qty > 0 ? 'border-[#FF9F43] ring-2 ring-[#FFE0B2]' : ''}">
           <!-- Speaker button -->
           <button onclick="speakHK('${state.showMeasureWord ? phrase : item.name}')"
-            class="absolute top-2.5 right-2.5 w-10 h-10 rounded-full bg-[#FBF7F0] border border-[#E8DDD0] text-lg flex items-center justify-center hover:bg-[#F5ECE2] active:scale-90 transition z-10"
+            class="absolute top-2.5 right-2.5 w-10 h-10 rounded-full bg-[#FFFBF5] border border-[#EFE5DC] text-lg flex items-center justify-center hover:bg-[#FFF3E6] active:scale-90 transition"
             aria-label="朗讀${item.name}">
             🔊
           </button>
 
-          <!-- Illustration (Pure White with subtle paper grain) -->
-          <div class="paper-frame w-28 h-28 sm:w-36 sm:h-36 rounded-2xl p-2 flex items-center justify-center mb-1.5">
+          <!-- Illustration (Pure White Isolated) -->
+          <div class="w-28 h-28 sm:w-36 sm:h-36 bg-white rounded-2xl p-2 flex items-center justify-center mb-1">
             ${SVGS[svgKey]}
           </div>
 
           <!-- Item Name -->
-          <h2 class="text-xl sm:text-2xl font-black text-[#5A4031] leading-tight text-center mb-1">
+          <h2 class="text-xl sm:text-2xl font-black text-[#5D4037] leading-tight text-center mb-1">
             ${item.name}
           </h2>
-<!-- ... existing code ... -->
+
+          <!-- Measure Word Hint Pill -->
+          <div class="min-h-[28px] flex items-center justify-center mb-2">
+            ${state.showMeasureWord ? `
+              <span class="mw-${unit} text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full">
+                ${qty > 0 ? phrase : `量詞：${unit}`}
+              </span>
+            ` : `<span class="text-xs font-bold text-[#BCAAA4]">想一想量詞？</span>`}
+          </div>
+
+          <!-- Dual Unit Toggle for Shoes & Socks -->
+          ${item.dualUnit ? `
+            <div class="flex bg-[#F5EFEA] p-1 rounded-full border border-[#E6D8CC] mb-3 w-full max-w-[160px]">
+              <button onclick="setItemUnit('${item.id}', '對')"
+                class="flex-1 py-1.5 rounded-full text-sm font-extrabold transition min-h-[36px] ${unit === '對' ? 'bg-white text-[#7E22CE] shadow-sm' : 'text-[#8D6E63]'}">
+                一對
+              </button>
+              <button onclick="setItemUnit('${item.id}', '隻')"
+                class="flex-1 py-1.5 rounded-full text-sm font-extrabold transition min-h-[36px] ${unit === '隻' ? 'bg-white text-[#C2410C] shadow-sm' : 'text-[#8D6E63]'}">
+                一隻
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Spacer to align bottom controls -->
+          <div class="mt-auto w-full flex flex-col items-center">
             <div class="flex items-center justify-center gap-3 sm:gap-4 w-full">
               <button onclick="updateQty('${item.id}', '${unit}', -1)" ${qty === 0 ? 'disabled' : ''}
-                class="btn-circle bg-[#FAF0E8] border-2 border-[#E6C5B5] text-[#B5503A] text-2xl font-black"
+                class="btn-circle bg-[#FFF3E6] border-2 border-[#FFCC80] text-[#E67A19] text-2xl font-black"
                 aria-label="減少">
                 −
               </button>
-              <span class="w-8 text-center text-2xl sm:text-3xl font-black text-[#5A4031]">${qty}</span>
+              <span class="w-8 text-center text-2xl sm:text-3xl font-black text-[#5D4037]">${qty}</span>
               <button onclick="updateQty('${item.id}', '${unit}', 1)" ${isMax ? 'disabled' : ''}
-                class="btn-circle bg-[#D96B52] border-2 border-[#B5503A] text-white text-2xl font-black shadow-sm"
+                class="btn-circle bg-[#FF9F43] border-2 border-[#E67A19] text-white text-2xl font-black shadow-sm"
                 aria-label="增加">
                 +
               </button>
             </div>
             <div class="h-5 mt-1 flex items-center justify-center">
-              ${isMax ? `<span class="text-xs font-extrabold text-[#B5503A]">最多5個</span>` : otherUnitNote}
+              ${isMax ? `<span class="text-xs font-extrabold text-[#E67A19]">最多5個</span>` : otherUnitNote}
             </div>
           </div>
         </div>
       `;
     }
-<!-- ... existing code ... -->
-            <div class="flex items-center gap-2">
-              <div class="w-9 h-8">${SVGS.shopping_cart}</div>
-              <h1 class="text-xl sm:text-2xl font-black text-[#5A4031]">我的購物車</h1>
-            </div>
+
+    function renderCartScreen() {
+      const entries = getCartEntries();
+      const totalCount = getTotalCount();
+
+      return `
+        <header class="sticky-header px-3 sm:px-6 pb-3">
+          <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <button onclick="backToShop()" class="bg-white border-2 border-[#EFE5DC] text-[#5D4037] font-extrabold text-sm sm:text-base px-3.5 py-2 rounded-full shadow-sm min-h-[48px] flex items-center gap-1.5 whitespace-nowrap">
+              <span>←</span> 繼續購物
+            </button>
+
+            <h1 class="text-xl sm:text-2xl font-black text-[#5D4037]">🛒 我的購物車</h1>
 
             ${renderMeasureWordToggle()}
           </div>
@@ -1120,33 +1814,143 @@
         <main class="flex-1 px-3 sm:px-6 py-5">
           <div class="max-w-5xl mx-auto">
             <!-- Gentle instruction banner -->
-            <div class="bg-[#FBF1DC] border-2 border-[#EBD8B0] rounded-2xl px-4 py-3 mb-5 flex items-center justify-center gap-2 text-center">
+            <div class="bg-[#FFF4E0] border-2 border-[#FFE0A3] rounded-2xl px-4 py-3 mb-5 flex items-center justify-center gap-2 text-center">
               <span class="text-xl">👆</span>
-              <span class="text-sm sm:text-base font-extrabold text-[#7D5A2A]">點一點每件貨品，一齊逐件點算有幾多件啦！</span>
+              <span class="text-sm sm:text-base font-extrabold text-[#8D5524]">點一點每件貨品，一齊逐件點算有幾多件啦！</span>
             </div>
 
             ${entries.length === 0 ? `
               <div class="ira-card p-10 text-center">
-                <div class="w-28 h-24 mx-auto mb-3">${SVGS.shopping_cart}</div>
-                <p class="text-xl font-black text-[#5A4031] mb-4">購物車仲係空嘅喔！</p>
+                <div class="text-5xl mb-3">🧺</div>
+                <p class="text-xl font-black text-[#5D4037] mb-4">購物車仲係空嘅喔！</p>
                 <button onclick="backToShop()" class="btn-primary px-8 py-3.5 rounded-2xl text-lg font-black">返去揀貨品</button>
               </div>
             ` : `
-<!-- ... existing code ... -->
-                          <button onclick="updateQty('${item.id}', '${unit}', -1)" class="w-11 h-11 rounded-full bg-[#FAF0E8] border-2 border-[#E6C5B5] text-[#B5503A] text-xl font-black flex items-center justify-center">−</button>
-                          <span class="w-6 text-center text-xl font-black text-[#5A4031]">${qty}</span>
-                          <button onclick="updateQty('${item.id}', '${unit}', 1)" ${qty >= MAX_QTY ? 'disabled' : ''} class="w-11 h-11 rounded-full bg-[#D96B52] border-2 border-[#B5503A] text-white text-xl font-black flex items-center justify-center">+</button>
+              <div class="space-y-4">
+                ${entries.map(entry => {
+                  const { key, item, unit, qty } = entry;
+                  const svgKey = getItemSvgKey(item, unit);
+                  const phrase = formatPhrase(qty, unit, item.name);
+                  const countedArr = state.countedOrder[key] || [];
+
+                  return `
+                    <div class="ira-card p-4 sm:p-5">
+                      <!-- Row Header -->
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                          <h2 class="text-xl sm:text-2xl font-black text-[#5D4037]">${item.name}</h2>
+                          ${state.showMeasureWord ? `
+                            <span class="mw-${unit} text-base sm:text-lg font-black px-3.5 py-0.5 rounded-full">
+                              ${phrase}
+                            </span>
+                          ` : `
+                            <span class="bg-[#F5EFEA] text-[#8D6E63] text-sm font-extrabold px-3 py-0.5 rounded-full">
+                              共 ${qty} 個
+                            </span>
+                          `}
+                          <button onclick="speakHK('${phrase}')" class="w-10 h-10 rounded-full bg-[#FFFBF5] border border-[#EFE5DC] text-lg flex items-center justify-center active:scale-90" aria-label="朗讀${phrase}">
+                            🔊
+                          </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                          ${countedArr.length > 0 ? `
+                            <button onclick="resetCountRow('${key}')" class="text-sm font-extrabold text-[#8D6E63] bg-[#F5EFEA] px-3 py-1.5 rounded-full min-h-[40px] mr-1">
+                              重數
+                            </button>
+                          ` : ''}
+                          <button onclick="updateQty('${item.id}', '${unit}', -1)" class="w-11 h-11 rounded-full bg-[#FFF3E6] border-2 border-[#FFCC80] text-[#E67A19] text-xl font-black flex items-center justify-center">−</button>
+                          <span class="w-6 text-center text-xl font-black text-[#5D4037]">${qty}</span>
+                          <button onclick="updateQty('${item.id}', '${unit}', 1)" ${qty >= MAX_QTY ? 'disabled' : ''} class="w-11 h-11 rounded-full bg-[#FF9F43] border-2 border-[#E67A19] text-white text-xl font-black flex items-center justify-center">+</button>
                         </div>
                       </div>
-<!-- ... existing code ... -->
+
+                      <!-- Exact Visual Quantity Tiles (Tap to count 1, 2, 3...) -->
+                      <div class="flex flex-wrap gap-3 sm:gap-4 pt-1">
+                        ${Array.from({ length: qty }, (_, idx) => {
+                          const orderPos = countedArr.indexOf(idx);
+                          const isCounted = orderPos !== -1;
+                          return `
+                            <button onclick="toggleCountItem('${key}', ${idx}, '${unit}', '${item.name}')"
+                              class="count-tile w-24 h-24 sm:w-28 sm:h-28 p-2 flex items-center justify-center ${isCounted ? 'counted' : ''}"
+                              aria-label="點算第${idx + 1}個${item.name}">
+                              ${SVGS[svgKey]}
+                              ${isCounted ? `<span class="count-badge">${orderPos + 1}</span>` : ''}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </main>
+
+        <footer class="sticky-footer px-4 pt-3">
+          <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-[#8D6E63]">總數</div>
+              <div class="text-lg sm:text-xl font-black text-[#5D4037]">共 ${totalCount} 件貨品</div>
+            </div>
+            <button onclick="goToPayment()" ${totalCount === 0 ? 'disabled' : ''}
+              class="btn-success px-6 sm:px-10 py-3.5 rounded-2xl text-lg sm:text-xl font-black min-h-[56px]">
+              確認下單，去付款！
+            </button>
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderPaymentScreen() {
+      const entries = getCartEntries();
+      const totalCount = getTotalCount();
+      const totalPrice = getTotalPrice();
+      const remainingCoins = state.totalCoinsNeeded - state.coinsPaid.length;
+
+      return `
+        <header class="sticky-header px-3 sm:px-6 pb-3">
+          <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+            <button onclick="goToCart()" class="bg-white border-2 border-[#EFE5DC] text-[#5D4037] font-extrabold text-sm sm:text-base px-3.5 py-2 rounded-full shadow-sm min-h-[48px] flex items-center gap-1.5">
+              <span>←</span> 返回購物車
+            </button>
+            <h1 class="text-xl sm:text-2xl font-black text-[#5D4037]">💳 模擬付款</h1>
+            ${renderMeasureWordToggle()}
+          </div>
+        </header>
+
+        <main class="flex-1 px-4 py-5">
+          <div class="max-w-3xl mx-auto space-y-5">
+            <!-- Mini Receipt -->
+            <div class="ira-card p-4 sm:p-5">
+              <div class="flex items-center justify-between border-b-2 border-dashed border-[#EFE5DC] pb-2.5 mb-3">
+                <span class="font-black text-lg text-[#5D4037]">🧾 購物清單</span>
+                <span class="font-extrabold text-base text-[#E67A19]">共 ${totalCount} 件 · $${totalPrice}</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${entries.map(e => {
+                  const phrase = formatPhrase(e.qty, e.unit, e.item.name);
+                  return `
+                    <div class="flex items-center gap-1.5 bg-[#FFFBF5] border border-[#EFE5DC] rounded-xl px-2.5 py-1.5">
+                      <div class="w-7 h-7">${SVGS[getItemSvgKey(e.item, e.unit)]}</div>
+                      <span class="text-sm font-extrabold text-[#5D4037]">
+                        ${state.showMeasureWord ? phrase : `${e.item.name} × ${e.qty}`}
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
             <!-- Payment Method Tabs -->
             <div class="grid grid-cols-2 gap-3">
               <button onclick="selectPaymentMethod('card')"
-                class="ira-card p-3.5 sm:p-4 flex items-center justify-center gap-2 text-lg font-black min-h-[60px] ${state.paymentMethod === 'card' ? 'border-[#9BC0D4] bg-[#E8F1F6] text-[#3B667D]' : 'text-[#856857]'}">
+                class="ira-card p-3.5 sm:p-4 flex items-center justify-center gap-2 text-lg font-black min-h-[60px] ${state.paymentMethod === 'card' ? 'border-[#29B6F6] bg-[#E1F5FE] text-[#0277BD]' : 'text-[#8D6E63]'}">
                 <span class="text-2xl">💳</span> 拍卡付款
               </button>
               <button onclick="selectPaymentMethod('coin')"
-                class="ira-card p-3.5 sm:p-4 flex items-center justify-center gap-2 text-lg font-black min-h-[60px] ${state.paymentMethod === 'coin' ? 'border-[#E5BA63] bg-[#FBF3DC] text-[#8A6623]' : 'text-[#856857]'}">
+                class="ira-card p-3.5 sm:p-4 flex items-center justify-center gap-2 text-lg font-black min-h-[60px] ${state.paymentMethod === 'coin' ? 'border-[#FFB300] bg-[#FFF8E1] text-[#E65100]' : 'text-[#8D6E63]'}">
                 <span class="text-2xl">🪙</span> 金幣付款
               </button>
             </div>
@@ -1155,7 +1959,7 @@
             <div class="ira-card p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[300px]">
               ${state.paymentMethod === 'card' ? `
                 <!-- Octopus-style Reader -->
-                <button onclick="triggerCardTap()" class="relative reader-pulse w-48 h-32 rounded-3xl bg-gradient-to-b from-[#A9CBE0] to-[#87B0C7] border-4 border-[#5E89A1] shadow-lg flex flex-col items-center justify-center text-white mb-10">
+                <button onclick="triggerCardTap()" class="relative reader-pulse w-48 h-32 rounded-3xl bg-gradient-to-b from-[#4FC3F7] to-[#29B6F6] border-4 border-[#0288D1] shadow-lg flex flex-col items-center justify-center text-white mb-10">
                   <svg viewBox="0 0 60 60" class="w-12 h-12 mb-1">
                     <path d="M18 38 Q12 30 18 22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
                     <path d="M26 44 Q16 30 26 16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
@@ -1165,22 +1969,117 @@
                 </button>
 
                 <!-- Cute Contactless Card -->
-                <button onclick="triggerCardTap()" class="w-56 h-34 rounded-2xl bg-gradient-to-br from-[#F0B09A] via-[#E38971] to-[#D16B54] border-[3px] border-[#A84D38] shadow-xl p-4 flex flex-col justify-between text-white text-left ${state.isCardTapping ? 'card-tapping' : 'hover:scale-105 transition'}">
+                <button onclick="triggerCardTap()" class="w-56 h-34 rounded-2xl bg-gradient-to-br from-[#FFB74D] via-[#FF9F43] to-[#FF7043] border-[3px] border-[#E65100] shadow-xl p-4 flex flex-col justify-between text-white text-left ${state.isCardTapping ? 'card-tapping' : 'hover:scale-105 transition'}">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-black bg-white/25 px-2.5 py-0.5 rounded-full">小小購物卡</span>
                     <span class="text-xl">)))</span>
                   </div>
                   <div class="mt-6 flex items-center justify-between">
-                    <div class="w-9 h-7 rounded-md bg-[#F5DE9E] border border-[#D4B059]"></div>
+                    <div class="w-9 h-7 rounded-md bg-[#FFE082] border border-[#FFB300]"></div>
                     <span class="text-lg font-black">$${totalPrice}</span>
                   </div>
                 </button>
-<!-- ... existing code ... -->
+
+                <p class="text-base font-extrabold text-[#8D6E63] mt-5">
+                  ${state.isCardTapping ? '嘟！付款中…' : '點一下購物卡或拍卡機，嘟一聲俾錢！'}
+                </p>
+              ` : `
+                <!-- Coin Payment -->
+                <div class="w-40 h-28 rounded-3xl bg-[#FFF3E6] border-[3px] border-dashed border-[#FFB300] flex flex-col items-center justify-center mb-6">
+                  <span class="text-4xl mb-1">💰</span>
+                  <span class="text-sm font-black text-[#E65100]">仲差 ${remainingCoins} 個金幣</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 mb-4">
+                  ${Array.from({ length: state.totalCoinsNeeded }, (_, idx) => {
+                    const paid = state.coinsPaid.includes(idx);
+                    return `
+                      <button onclick="tapCoin(${idx})"
+                        class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-[#FFE082] to-[#FFB300] border-[3px] border-[#E65100] shadow-md flex items-center justify-center text-2xl sm:text-3xl font-black text-[#FFFFFF] ${paid ? 'coin-dropping' : 'hover:scale-110 active:scale-95 transition'}">
+                        ★
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <p class="text-base font-extrabold text-[#8D6E63]">
+                  逐個點擊金幣放入收銀箱！
+                </p>
+              `}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
     function renderSuccessScreen() {
       return `
         <div class="flex-1 flex flex-col items-center justify-center px-4 py-8 text-center" style="padding-top: max(24px, var(--safe-top)); padding-bottom: max(24px, var(--safe-bottom));">
           <div class="w-full max-w-lg ira-card p-6 sm:p-8">
-            <div class="w-36 h-34 mx-auto mb-2 animate-float">${SVGS.girl_happy}</div>
-            <h1 class="text-3xl sm:text-4xl font-black text-[#4B7546] mb-2">嘟！付款成功！</h1>
-            <p class="text-lg sm:text-xl font-bold text-[#856857] mb-6">謝謝光臨，你買到好多嘢呀！</p>
-<!-- ... existing code ... -->
+            <div class="text-6xl mb-3 animate-float">🎉</div>
+            <h1 class="text-3xl sm:text-4xl font-black text-[#2E7D32] mb-2">嘟！付款成功！</h1>
+            <p class="text-lg sm:text-xl font-bold text-[#8D6E63] mb-6">謝謝光臨，你買到好多嘢呀！</p>
+
+            <!-- Recap List with full Cantonese measure word phrases -->
+            <div class="bg-[#FFFBF5] border-2 border-[#EFE5DC] rounded-2xl p-4 mb-6 text-left">
+              <div class="text-sm font-extrabold text-[#8D6E63] mb-3 text-center">✨ 今次買咗咩呀？一齊讀一次！</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${state.lastPurchased.map(p => {
+                  const phrase = formatPhrase(p.qty, p.mw, p.name);
+                  return `
+                    <button onclick="speakHK('${phrase}')" class="flex items-center gap-2.5 bg-white border border-[#EFE5DC] rounded-xl p-2.5 hover:border-[#FF9F43] active:scale-95 transition text-left">
+                      <div class="w-11 h-11 flex-shrink-0">${SVGS[p.svgKey]}</div>
+                      <span class="text-base font-black text-[#5D4037] flex-1">${phrase}</span>
+                      <span class="text-sm">🔊</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="shopAgainHere()" class="btn-primary flex-1 py-4 rounded-2xl text-lg font-black">
+                在這裡再買一次
+              </button>
+              <button onclick="confirmExitShop()" class="btn-keypad flex-1 py-4 rounded-2xl text-lg font-black">
+                返回輸入代號
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+      switch (state.screen) {
+        case 'login': app.innerHTML = renderLoginScreen(); break;
+        case 'shop': app.innerHTML = renderShopScreen(); break;
+        case 'cart': app.innerHTML = renderCartScreen(); break;
+        case 'payment': app.innerHTML = renderPaymentScreen(); break;
+        case 'success': app.innerHTML = renderSuccessScreen(); break;
+      }
+    }
+
+    /*************************************************************************
+     * 8. PHYSICAL KEYBOARD SUPPORT FOR LOGIN SCREEN
+     *************************************************************************/
+    window.addEventListener('keydown', (e) => {
+      if (state.screen !== 'login' || state.showHintModal) return;
+      if (e.key >= '0' && e.key <= '9') {
+        handleCodeDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        handleCodeBackspace();
+      } else if (e.key === 'Escape') {
+        handleCodeClear();
+      }
+    });
+
+    // Initial render
+    window.onload = () => {
+      render();
+    };
+  </script>
+</body>
+</html>
